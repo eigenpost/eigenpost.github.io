@@ -7,16 +7,17 @@ colors:
   ink: "#0a0a0a"
   muted: "#5f5f5f"
   rule: "#e2e2e0"
-  teal: "#008579"
-  teal-deep: "#00766b"
-  on-field: "#ffffff"
-  on-field-2: "#d9f0ec"
+  field: "#0a0a0a"
+  on-field: "#fafafa"
+  on-field-2: "#a3a3a3"
+  field-dark: "#171717"
+  brand-org: "#9333ea"
+  brand-net: "#c2410c"
   paper-dark: "#0a0a0a"
   paper-2-dark: "#141414"
   ink-dark: "#fafafa"
   muted-dark: "#a3a3a3"
   rule-dark: "#262626"
-  teal-text-dark: "#2bb3a3"
 typography:
   display:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
@@ -51,52 +52,56 @@ spacing:
   max: "76rem"
 components:
   button-primary:
-    backgroundColor: "{colors.teal}"
-    textColor: "{colors.on-field}"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.paper}"
     rounded: "{rounded.button}"
     height: "3rem"
     padding: "0 1.25rem"
   button-primary-hover:
-    backgroundColor: "{colors.teal-deep}"
+    backgroundColor: "color-mix(in oklab, {colors.ink} 80%, {colors.paper})"
   button-secondary:
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
     height: "3rem"
     padding: "0 1.25rem"
   field-band:
-    backgroundColor: "{colors.teal-deep}"
+    backgroundColor: "{colors.field}"
     textColor: "{colors.on-field}"
 ---
 
 # Design System: Imapio landing
 
-Recorded from the built page (`src/styles/site.css`, `src/pages/index.astro`) on 2026-11-29. Documented
+Recorded from the built page (`src/styles/site.css`, `src/pages/index.astro`) on 2026-11-29; recoloured
+to black and white on 2026-11-30. Documented
 inline by the building session, not by a separate documenter.
 
 ## Overview
 
 The page is one mail message. Facts are set as header fields (`From:`, `Received:`, `X-May:`,
 `Content-Type:`, `X-Planned:`), the promise is the `Subject:` set very large, and the real app is the
-body. It shares the webmail's ground (black and white, Geist, hairlines, 12px radii, no drop shadows) and
-lets the app's teal own whole bands. Light and dark follow the system, with a toggle that stores the choice.
+body. It shares the webmail's ground (black and white, Geist, hairlines, 12px radii, no drop shadows).
+Imapio is white-label: its own look is black and white, and colour belongs to each client's brand, so the
+page shows colour only in the example-brands section. Light and dark follow the system, with a toggle that stores the choice.
 
 ## Colors
-
-### Primary
-- **teal** `#008579`: the app's own accent. Primary buttons and text selection only; white on it is 4.53:1.
-- **teal-deep** `#00766b`: the full-width bands (assistants, footer), button hover, and teal as small text on
-  paper (5.3:1). Same value in both themes.
 
 ### Neutral
 - paper / paper-2 / ink / muted / rule, with dark counterparts. `paper-2` is the one secondary surface
   (trace block, sign-in stage, Attachments band).
-- On teal: white for text, `on-field-2` `#d9f0ec` for header keys and secondary text (4.6:1), white at 28% for
-  rules.
+- Primary buttons, focus rings, selection and emphasis are ink on paper (paper on ink in dark).
+- **field** `#0a0a0a` (dark theme `#171717`): the full-width bands (assistants, footer). On it: `on-field`
+  for text, `on-field-2` `#a3a3a3` for secondary text (8:1), white at 16% for rules.
+
+### Example brands
+- `brand-org` `#9333ea` (Plum) and `brand-net` `#c2410c` (Ember) drive the sign-in stage; example.com is
+  Imapio's own black and white. The looks video under the picker cycles Imapio's own dark look and four
+  example brands.
 
 ### Named Rules
-- **Teal owns bands, not sprinkles.** Teal appears as whole sections or as the one primary action; never as
-  decorative accents on neutral ground.
-- **Example colours are labelled.** The brand demo's violet and orange belong to the "Example brands" stage only.
+- **Colour is the client's.** Nothing of Imapio's own is coloured. Colour appears only inside the
+  example-brands section, and it is always labelled as an example.
+- **Screenshots are the default look.** Every screenshot outside the brands section shows Imapio's own
+  black and white, light or dark to match the page theme.
 
 ## Typography
 
@@ -118,7 +123,7 @@ Phones see the phone screenshot in the hero; wider screens the desktop one, swap
 
 ## Elevation & Depth
 
-Flat. Surfaces are outlined with a 1px rule; the only shadow is the draft card lifting off the teal band
+Flat. Surfaces are outlined with a 1px rule; the only shadow is the draft card lifting off the ink band
 (`0 24px 48px -24px rgb(0 0 0 / 0.45)`).
 
 ## Shapes
@@ -129,8 +134,10 @@ for the example-domain radios. Phone screenshots round to 20px.
 ## Components
 
 - **Header fields** (`dl.fields`): two-column grid, muted key, ink value; continuation lines fold under the value.
-- **Buttons**: primary teal, secondary outlined; 3rem tall; inverted (white on teal) inside teal bands.
-- **Screens**: real screenshots with a rule outline, captioned in mono.
+- **Buttons**: primary ink, secondary outlined; 3rem tall.
+- **Screens**: real screenshots with a rule outline, captioned in mono; each in a light and a dark capture
+  (`Shot.astro`), swapped by theme. The hero shows two messages and a draft tiled side by side; the gallery
+  three phone shots (folders, message, compose), scrolling sideways on phones.
 - **Folder lists**: feature groups headed by an icon and a 1px ink rule, rows split by hairlines.
 - **Code**: near-black block with a mono title bar and Copy; lines wrap with a hanging `$` prompt.
 - **Icons**: Lucide geometry inline, 1.75 stroke.
@@ -140,4 +147,4 @@ for the example-domain radios. Phone screenshots round to 20px.
 - Do state only what the webmail does today; label anything later as planned.
 - Do use example.com/org/net for every hostname and address.
 - Don't add counts, section numbers or labels above headings.
-- Don't put teal text on paper at small sizes except `teal-deep` (light) or `#2bb3a3` (dark).
+- Don't colour anything of Imapio's own; colour only in the example-brands section.

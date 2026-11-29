@@ -1,73 +1,30 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Shot from '../components/Shot.astro';
 import { GITHUB_URL, VERSION, docs } from '../../site.config.mjs';
 import desktopLight from '../assets/shots/desktop-light.png';
 import desktopDark from '../assets/shots/desktop-dark.png';
-import phoneList from '../assets/shots/phone-list.png';
-import phoneMessage from '../assets/shots/phone-message.png';
+import listLight from '../assets/shots/phone-list-light.png';
+import listDark from '../assets/shots/phone-list-dark.png';
+import foldersLight from '../assets/shots/phone-folders-light.png';
+import foldersDark from '../assets/shots/phone-folders-dark.png';
+import messageLight from '../assets/shots/phone-message-light.png';
+import messageDark from '../assets/shots/phone-message-dark.png';
+import composeLight from '../assets/shots/phone-compose-light.png';
+import composeDark from '../assets/shots/phone-compose-dark.png';
+
+const phoneSizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 72vw';
 
 const install = docs('hosting/install/');
 
-const folders = [
-  {
-    name: 'Read and write',
-    icon: 'pen',
-    items: [
-      ['Conversations', 'Replies read as one thread.'],
-      ['Rich text', 'Formatting, links and images in what you write.'],
-      ['Attachments', 'Send them, open them, download them.'],
-      ['Signatures and drafts', 'Drafts save as you type.'],
-      ['Scheduled send', 'Write now, send later.'],
-      ['Contacts', 'The people you write to, ready to pick.'],
-    ],
-  },
-  {
-    name: 'Stay organised',
-    icon: 'filter',
-    items: [
-      ['Filters and auto-reply', 'Run by the mail server, even with Imapio closed.'],
-      ['List filters', 'Unread, flagged, with attachments, beside search.'],
-      ['Undo', 'For every move.'],
-      ['Drag and drop', 'Mail into folders.'],
-      ['Keyboard shortcuts', 'For everything you do often.'],
-    ],
-  },
-  {
-    name: 'Like an app',
-    icon: 'phone',
-    items: [
-      ['Install it', 'On a desktop or a phone.'],
-      ['Offline reading', 'Mail you have opened, without a connection.'],
-      ['Push notifications', 'With the app closed.'],
-      ['Works on phones', 'As well as on wide screens.'],
-    ],
-  },
-  {
-    name: 'For everyone',
-    icon: 'globe',
-    items: [
-      ['13 languages', 'Including Arabic, right to left.'],
-      ['Several accounts', 'Switch in a click.'],
-      ['Several domains', 'Each with its own look; administrators invite people.'],
-    ],
-  },
-] as const;
-
 const boundary = '--=_imapio-' + VERSION;
-const installLines = [
-  'mkdir -p /opt/imapio && cd /opt/imapio',
-  `base=https://raw.githubusercontent.com/imapio/webmail/v${VERSION}`,
-  'curl -fsSLO "$base/compose.prod.yaml"',
-  'curl -fsSLO "$base/.env.prod.example"',
-  'curl -fsSLO "$base/backend/imapio.example.yaml"',
-];
-const next = ['Sign in with Google and Microsoft accounts', 'One-command setup', 'An operator dashboard'];
+// The suite arrives in parts; only the first is out. The rest stay unnamed until they ship.
+const pending = [9, 12, 7];
 ---
 <Base
-  title="Imapio: a webmail for the mail you already have"
-  description="Self-hosted webmail for any IMAP server. One install serves several domains, each with its own name, logo and colours. AI assistants can read and draft; a person sends. Free software under the AGPL."
+  title="Imapio: mail of your own"
+  description="Self-hosted webmail for the mail server you already run. The first part of Imapio, a mail suite of your own."
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -100,18 +57,13 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
           <dd>your own IMAP server</dd>
           <dt>To:</dt>
           <dd>you, on any screen</dd>
-          <dt>Version:</dt>
-          <dd>{VERSION}, AGPL-3.0</dd>
-          <dt>X-Assistants:</dt>
-          <dd>read and draft; a person sends</dd>
         </dl>
         <div class="subject">
           <span class="subject-key" aria-hidden="true">Subject:</span>
           <div>
-            <h1 id="subject">A webmail for the mail you already have.</h1>
+            <h1 id="subject">Mail of your own.</h1>
             <p class="lede">
-              <strong>Self-hosted, on any IMAP server.</strong> One install serves several domains, each with its own
-              name, logo and colours. Free software under the AGPL.
+              It starts with the webmail, on the mail server you already run.
             </p>
             <div class="actions">
               <a class="btn btn-primary" href={install}>Install guide <Icon name="arrow" /></a>
@@ -124,85 +76,46 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
       <div class="body-shot">
         <div class="wrap">
           <div class="screen screen-phone">
-            <Image
-              src={phoneList}
-              widths={[390, 780]}
-              sizes="20rem"
-              alt="Imapio's inbox on a phone, in the dark theme."
-              loading="eager"
-            />
+            <Shot light={listLight} dark={listDark} widths={[390, 780]} sizes="19rem" alt="The inbox on a phone." eager />
           </div>
           <div class="screen screen-wide">
-            <Image
-              class="shot-light"
-              src={desktopLight}
-              widths={[720, 1440, 2160, 2880]}
-              sizes="(min-width: 76rem) 70rem, 92vw"
-              alt="Imapio's inbox in the light theme: folders on the left, the message list in the middle, a conversation open on the right."
-              loading="eager"
-              fetchpriority="high"
-            />
-            <Image
-              class="shot-dark"
-              src={desktopDark}
-              widths={[720, 1440, 2160, 2880]}
-              sizes="(min-width: 76rem) 70rem, 92vw"
-              alt="Imapio's inbox in the dark theme: folders on the left, the message list in the middle, a conversation open on the right."
+            <Shot
+              light={desktopLight}
+              dark={desktopDark}
+              widths={[1200, 1800, 2400, 3200]}
+              sizes="(min-width: 80rem) 76rem, 94vw"
+              alt="Imapio with two messages open side by side and a new message tiled under the second."
+              eager
             />
           </div>
-          <p class="caption"><span class="cap-wide">The inbox, with demo mail.</span><span class="cap-phone">The inbox on a phone, dark theme, demo mail.</span></p>
+          <p class="caption"><span class="cap-wide">Two messages and a draft, side by side. Demo mail.</span><span class="cap-phone">The inbox on a phone. Demo mail.</span></p>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="stays">
       <div class="wrap stays">
-        <div>
-          <dl class="fields trace">
-            <dt>Received:</dt>
-            <dd>
-              from <span class="hop">imap.example.com</span> (your mail server)
-              <span class="fold">by <span class="hop">mail.example.com</span> (Imapio)</span>
-              <span class="fold">for &lt;you@example.com&gt;</span>
-            </dd>
-            <dt>X-Kept-By:</dt>
-            <dd>Imapio: users, sessions, sealed passwords</dd>
-            <dt>X-Kept-By:</dt>
-            <dd>your server: every message, folder and filter</dd>
-          </dl>
-          <h2 id="stays">Your mail stays on your mail server.</h2>
-          <p class="section-lede">Imapio is the webmail on top. The server you already run stays the one that holds the mail.</p>
+        <div data-reveal>
+          <h2 id="stays">Your mail stays where it is.</h2>
+          <p class="section-lede">Imapio is the window, not the vault.</p>
         </div>
-        <ul class="points">
-          <li>
-            <h3>Any IMAP server</h3>
-            <p>
-              It reads and sends through the IMAP and SMTP server you already have. See the{' '}
-              <a href={docs('hosting/mail-servers/')}>tested mail servers</a>.
-            </p>
-          </li>
-          <li>
-            <h3>Keeps almost nothing</h3>
-            <p>Only its own users, sessions and the sealed mail passwords, which you can re-key while it runs.</p>
-          </li>
-          <li>
-            <h3>Filters on the server</h3>
-            <p>Filters and auto-reply are run by the mail server, through ManageSieve.</p>
-          </li>
-          <li>
-            <h3>Free software</h3>
-            <p>Under the GNU AGPL v3. Read it, run it, change it.</p>
-          </li>
-        </ul>
+        <dl class="fields trace" data-reveal style="--i:1">
+          <dt>Received:</dt>
+          <dd>
+            from <span class="hop">imap.example.com</span> (your mail server)
+            <span class="fold">by <span class="hop">mail.example.com</span> (Imapio)</span>
+            <span class="fold">for &lt;you@example.com&gt;</span>
+          </dd>
+        </dl>
       </div>
     </section>
 
     <div class="boundary" aria-hidden="true"><div class="wrap">{boundary}</div></div>
     <section class="section brands" aria-labelledby="brands">
       <div class="wrap brands-grid">
-        <div>
+        <div data-reveal>
           <h2 id="brands">One install. Every domain its own.</h2>
-          <p class="section-lede">Each domain gets its own name, logo and colours. Administrators invite people to it.</p>
+          <p class="section-lede">Each with its own name, logo and colours.</p>
           <fieldset class="picker">
             <legend>Example domains</legend>
             <div class="picker-options">
@@ -213,7 +126,7 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
           </fieldset>
         </div>
 
-        <div class="stage" aria-live="polite">
+        <div class="stage" aria-live="polite" data-reveal style="--i:1">
           <div class="urlbar">
             <Icon name="lock" />
             <span>
@@ -253,42 +166,45 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
           <span class="stage-note">Example brands</span>
         </div>
       </div>
+      <div class="wrap looks" data-reveal>
+        <div class="screen">
+          <video
+            class="shot-video"
+            src="/shots/themes.mp4"
+            poster="/shots/themes-poster.webp"
+            width="1440"
+            height="860"
+            autoplay
+            muted
+            loop
+            playsinline
+            aria-label="The same inbox in Imapio's own dark look and in four example brands, one after another."
+          ></video>
+        </div>
+        <p class="caption">The same inbox, five looks. Example brands, demo mail.</p>
+      </div>
     </section>
 
     <section class="section field" aria-labelledby="assist">
       <div class="wrap assist">
-        <div>
-          <dl class="fields">
-            <dt>X-Assistant:</dt>
-            <dd>Claude, ChatGPT, any MCP client</dd>
-            <dt>X-May:</dt>
-            <dd>search, read, summarise, <strong>draft</strong></dd>
-            <dt>X-May-Not:</dt>
-            <dd>send, delete, move, flag, change settings</dd>
-          </dl>
+        <div data-reveal>
           <h2 id="assist">Assistants draft. You send.</h2>
           <p class="section-lede">
-            New in {VERSION}: connect an AI assistant to your own Imapio over MCP. Your mail goes to no one but the
-            assistant you connect.
+            Let an AI assistant into your mail. It writes the draft; the send button stays yours.
           </p>
-          <ul class="assist-facts">
-            <li><Icon name="check" /><span>Its drafts wait in Drafts, marked with the connection's name, until you send or delete them.</span></li>
-            <li><Icon name="check" /><span>Activity lists every call: when, which tool, which account. Never the contents.</span></li>
-            <li><Icon name="check" /><span>Revoke a connection and it stops at once.</span></li>
-          </ul>
           <p class="link-row">
             <a class="textlink" href={docs('guide/assistants/')}>Connect an assistant <Icon name="arrow" /></a>
           </p>
         </div>
 
-        <figure style="margin:0">
+        <figure style="margin:0;--i:1" data-reveal>
           <div class="draft">
             <div class="draft-bar">Drafts <span class="count">1</span></div>
             <div class="draft-body">
               <span class="tag"><Icon name="pen" />Draft by Claude Code</span>
               <h3>Re: Team offsite on the 14th</h3>
               <p class="to">To Bob</p>
-              <p class="text">Ten works for me. I'll bring the slides for the morning, and book the room for the afternoon if we need it.</p>
+              <p class="text" data-type>Ten works for me. I'll bring the slides for the morning, and book the room for the afternoon if we need it.</p>
               <div class="draft-actions">
                 <span class="send"><Icon name="send" />Send</span>
                 <span class="who">Only you can send it.</span>
@@ -300,124 +216,71 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
       </div>
     </section>
 
-    <div class="boundary" aria-hidden="true"><div class="wrap">{boundary}</div></div>
-    <section class="section mime-part" aria-labelledby="features">
-      <div class="wrap">
-        <dl class="fields">
-          <dt>Content-Type:</dt>
-          <dd>text/plain</dd>
-        </dl>
-        <h2 id="features">Everything a mailbox needs.</h2>
-        <div class="folders">
-          {folders.map((f) => (
-            <div class="folder">
-              <h3><Icon name={f.icon} />{f.name}</h3>
-              <ul>
-                {f.items.map(([name, text]) => (
-                  <li><b>{name}</b><span>{text}</span></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <section class="section attachments" aria-labelledby="shots">
       <div class="wrap">
-        <div class="attach-head">
+        <div class="attach-head" data-reveal>
           <h2 id="shots">Attachments</h2>
           <span class="n">3 screenshots, demo mail</span>
         </div>
         <div class="gallery">
-          <figure class="wide">
+          <figure data-reveal style="--i:1">
             <div class="screen">
-              <Image src={desktopDark} widths={[720, 1440, 2160]} sizes="(min-width: 64rem) 48rem, 92vw" alt="The inbox in the dark theme, a conversation open." />
+              <Shot light={foldersLight} dark={foldersDark} widths={[390, 780]} sizes={phoneSizes} alt="The folder list on a phone, with Compose at the top." />
             </div>
-            <figcaption><span class="ctype">Content-Type: image/png</span><span class="file"><Icon name="clip" />desktop-dark.png</span>The dark theme, on a wide screen.</figcaption>
+            <figcaption><span class="ctype">Content-Type: image/png</span><span class="file"><Icon name="clip" />phone-folders.png</span>Folders, one swipe away.</figcaption>
           </figure>
-          <figure class="phone">
+          <figure data-reveal style="--i:2">
             <div class="screen">
-              <Image src={phoneList} widths={[390, 780]} sizes="(min-width: 64rem) 18rem, (min-width: 48rem) 40vw, 92vw" alt="The inbox on a phone." />
-            </div>
-            <figcaption><span class="ctype">Content-Type: image/png</span><span class="file"><Icon name="clip" />phone-list.png</span>The inbox on a phone, dark theme.</figcaption>
-          </figure>
-          <figure class="phone">
-            <div class="screen">
-              <Image src={phoneMessage} widths={[390, 780]} sizes="(min-width: 64rem) 18rem, (min-width: 48rem) 40vw, 92vw" alt="A message on a phone, with Archive, Unread, Reply and More at the bottom." />
+              <Shot light={messageLight} dark={messageDark} widths={[390, 780]} sizes={phoneSizes} alt="A message on a phone, with Archive, Unread, Reply and More at the bottom." />
             </div>
             <figcaption><span class="ctype">Content-Type: image/png</span><span class="file"><Icon name="clip" />phone-message.png</span>A message, actions in thumb reach.</figcaption>
           </figure>
-        </div>
-      </div>
-    </section>
-
-    <div class="boundary" aria-hidden="true"><div class="wrap">{boundary}</div></div>
-    <section class="section" aria-labelledby="host">
-      <div class="wrap host-grid">
-        <div>
-          <h2 id="host">Run it on your own server.</h2>
-          <p class="section-lede">
-            One image, <code>ghcr.io/imapio/webmail</code>, for x86 and ARM, with Docker or Podman.
-          </p>
-          <div class="needs">
-            <dl class="fields">
-              <dt>Needs:</dt>
-              <dd>
-                a mail server with IMAP and SMTP
-                <span class="fold">ManageSieve, for filters</span>
-                <span class="fold">Docker or Podman</span>
-                <span class="fold">a domain with HTTPS</span>
-              </dd>
-            </dl>
-          </div>
-        </div>
-        <div>
-          <div class="code">
-            <div class="code-bar">
-              <span>shell</span>
-              <button class="copy" type="button" data-copy="install-code">
-                <Icon name="copy" /><span class="idle">Copy</span><span class="done">Copied</span>
-              </button>
+          <figure data-reveal style="--i:3">
+            <div class="screen">
+              <Shot light={composeLight} dark={composeDark} widths={[390, 780]} sizes={phoneSizes} alt="A new message being written on a phone." />
             </div>
-            <pre id="install-code" tabindex="0" aria-label="Install commands"><code>{installLines.map((l) => <span class="line" data-cmd={l}>{l}</span>)}</code></pre>
-          </div>
-          <p class="after">Then fill in the settings, create the keys and start it.</p>
-          <div class="host-links">
-            <a class="btn btn-primary" href={install}>Install guide <Icon name="arrow" /></a>
-            <a class="btn btn-secondary" href={docs('hosting/')}>All hosting docs</a>
-          </div>
+            <figcaption><span class="ctype">Content-Type: image/png</span><span class="file"><Icon name="clip" />phone-compose.png</span>Writing, full screen.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <div class="boundary" aria-hidden="true"><div class="wrap">{boundary}</div></div>
-    <section class="section next" aria-labelledby="next">
-      <div class="wrap next-grid">
-        <div>
-          <h2 id="next">Coming next</h2>
-          <p class="section-lede">Not released yet.</p>
+    <section class="section parts" aria-labelledby="parts">
+      <div class="wrap parts-grid">
+        <div data-reveal>
+          <dl class="fields">
+            <dt>Content-Type:</dt>
+            <dd>multipart/mixed; parts={pending.length + 1}</dd>
+          </dl>
+          <h2 id="parts">The first part has arrived.</h2>
+          <p class="section-lede">Imapio is a whole mail system of your own, delivered in parts. This one is the webmail.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={install}>Install the webmail <Icon name="arrow" /></a>
+            <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
+          </div>
         </div>
-        <dl class="fields planned">
-          {next.map((n) => (
-            <>
-              <dt>X-Planned:</dt>
-              <dd>{n}<span>planned</span></dd>
-            </>
+        <ol class="part-list" data-reveal style="--i:1">
+          <li class="part part-in">
+            <span class="part-n">1/{pending.length + 1}</span>
+            <span class="part-name">webmail</span>
+            <span class="part-state">delivered</span>
+          </li>
+          {pending.map((w, i) => (
+            <li class="part">
+              <span class="part-n">{i + 2}/{pending.length + 1}</span>
+              <span class="part-name"><span class="redact" style={`width:${w}ch`} role="img" aria-label="Not announced yet"></span></span>
+              <span class="part-state">in transit</span>
+            </li>
           ))}
-        </dl>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p class="foot-big">Imapio: a <span class="nowrap">self-hosted</span> mail suite. The webmail comes first.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={install}>Install guide <Icon name="arrow" /></a>
-        <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
-      </div>
-      <p class="sig"><span aria-hidden="true">--&nbsp;</span><br />Imapio {VERSION} · github.com/imapio/webmail</p>
+      <p class="foot-big" data-reveal>The rest is on its way.</p>
       <div class="foot-meta">
         <p>Free software under the GNU AGPL v3.</p>
         <nav aria-label="Footer">
@@ -449,22 +312,79 @@ const next = ['Sign in with Google and Microsoft accounts', 'One-command setup',
       label();
     });
 
-    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
-      btn.addEventListener('click', async () => {
-        const pre = document.getElementById(btn.dataset.copy ?? '');
-        if (!pre) return;
-        const text = [...pre.querySelectorAll<HTMLElement>('[data-cmd]')].map((l) => l.dataset.cmd).join('\n');
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.dataset.copied = '';
-          setTimeout(() => delete btn.dataset.copied, 1800);
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(pre);
-          getSelection()?.removeAllRanges();
-          getSelection()?.addRange(range);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Sections show as they scroll into view; with reduced motion the CSS keeps them visible throughout.
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add('in');
+          seen.unobserve(e.target);
+          const draft = e.target.querySelector<HTMLElement>('[data-type]');
+          if (draft) type(draft);
         }
-      });
+      },
+      { rootMargin: '0px 0px -12% 0px' },
+    );
+    for (const el of document.querySelectorAll('[data-reveal]')) seen.observe(el);
+
+    // The draft types itself out; screen readers get the whole text at once from a hidden copy.
+    function type(el: HTMLElement) {
+      if (still || el.dataset.typed) return;
+      el.dataset.typed = '1';
+      const full = el.textContent ?? '';
+      const copy = document.createElement('span');
+      copy.className = 'vh';
+      copy.textContent = full;
+      const shown = document.createElement('span');
+      shown.setAttribute('aria-hidden', 'true');
+      const caret = document.createElement('span');
+      caret.className = 'caret';
+      caret.setAttribute('aria-hidden', 'true');
+      el.style.minHeight = el.offsetHeight + 'px';
+      el.replaceChildren(copy, shown, caret);
+      let i = 0;
+      const step = () => {
+        i += 1;
+        shown.textContent = full.slice(0, i);
+        if (i < full.length) setTimeout(step, full[i - 1] === '.' || full[i - 1] === ',' ? 220 : 22 + Math.random() * 30);
+        else el.classList.add('typed-done');
+      };
+      setTimeout(step, 700);
+    }
+
+    // The brand picker walks through the example domains until someone picks one themselves.
+    const picker = document.querySelector<HTMLFieldSetElement>('.picker');
+    const radios = [...document.querySelectorAll<HTMLInputElement>('.picker input[type=radio]')];
+    if (picker && radios.length && !still) {
+      let timer = 0;
+      let picked = false;
+      const stop = () => {
+        picked = true;
+        clearInterval(timer);
+      };
+      picker.addEventListener('pointerdown', stop);
+      picker.addEventListener('focusin', stop);
+      const stage = document.querySelector('.stage');
+      if (stage) {
+        new IntersectionObserver((entries) => {
+          clearInterval(timer);
+          if (picked || !entries[0]?.isIntersecting) return;
+          timer = window.setInterval(() => {
+            const at = radios.findIndex((r) => r.checked);
+            radios[(at + 1) % radios.length].checked = true;
+          }, 2800);
+        }).observe(stage);
+      }
+    }
+
+    // Autoplay ignores the reduced-motion setting, so stop the looks cycling for those who asked.
+    if (still) {
+      for (const v of document.querySelectorAll<HTMLVideoElement>('.shot-video')) {
+        v.removeAttribute('autoplay');
+        v.pause();
+      }
     }
   </script>
 </Base>

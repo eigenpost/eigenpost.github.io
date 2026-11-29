@@ -1,4 +1,5 @@
-/* Imapio landing: the page as a mail message. Tokens are the only colours. */
+/* Imapio landing: the page as a mail message. Black and white, like the app's own look;
+   colour appears only where the example brands are shown. */
 
 :root {
   --paper: #fafafa;
@@ -6,13 +7,10 @@
   --ink: #0a0a0a;
   --muted: #5f5f5f;
   --rule: #e2e2e0;
-  --teal: #008579; /* the app's accent, buttons */
-  --teal-hover: #00766b;
-  --teal-text: #00766b; /* teal as small text on paper: 5.3:1 */
-  --field: #00766b; /* teal bands: white text 5.5:1 */
-  --on-field: #ffffff;
-  --on-field-2: #d9f0ec;
-  --field-rule: rgb(255 255 255 / 0.28);
+  --field: #0a0a0a; /* ink bands */
+  --on-field: #fafafa;
+  --on-field-2: #a3a3a3; /* 8:1 on the band */
+  --field-rule: rgb(255 255 255 / 0.16);
   --code-bg: #0a0a0a;
   --code-ink: #ededed;
   --code-muted: #9a9a9a;
@@ -35,7 +33,7 @@
     --ink: #fafafa;
     --muted: #a3a3a3;
     --rule: #262626;
-    --teal-text: #2bb3a3;
+    --field: #171717;
     --code-bg: #171717;
     color-scheme: dark;
   }
@@ -46,7 +44,7 @@
   --ink: #fafafa;
   --muted: #a3a3a3;
   --rule: #262626;
-  --teal-text: #2bb3a3;
+  --field: #171717;
   --code-bg: #171717;
   color-scheme: dark;
 }
@@ -61,9 +59,7 @@
 .stays > *,
 .brands-grid > *,
 .assist > *,
-.host-grid > *,
-.next-grid > *,
-.folders > * {
+.parts-grid > * {
   min-width: 0;
 }
 
@@ -91,8 +87,8 @@ body {
 }
 
 ::selection {
-  background: var(--teal);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 img {
@@ -111,7 +107,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal-text);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -349,11 +345,11 @@ p {
   height: 1.125rem;
 }
 .btn-primary {
-  background: var(--teal);
-  color: #fff;
+  background: var(--ink);
+  color: var(--paper);
 }
 .btn-primary:hover {
-  background: var(--teal-hover);
+  background: color-mix(in oklab, var(--ink) 80%, var(--paper));
 }
 .btn-secondary {
   border: 1px solid var(--rule);
@@ -463,26 +459,7 @@ p {
   overflow-x: auto;
 }
 .trace .hop {
-  color: var(--teal-text);
-}
-.points {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-}
-.points li {
-  padding: 1.125rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.points h3 {
-  font-size: 1.1875rem;
-  letter-spacing: -0.015em;
-  line-height: 1.3;
-}
-.points p {
-  margin-top: 0.25rem;
-  color: var(--muted);
+  color: var(--ink);
 }
 
 /* ---------- Brands: one install, every domain its own ---------- */
@@ -572,7 +549,7 @@ p {
   color: var(--paper);
 }
 .picker label:has(input:focus-visible) {
-  outline: 2px solid var(--teal-text);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 .swatch {
@@ -691,13 +668,18 @@ p {
   color: var(--muted);
 }
 
+/* The same inbox in five looks, under the picker */
+.looks {
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
 /* Each example brand: accent, logo and host. Pure CSS: the checked radio drives the stage. */
 .b-com {
   --b: #171717;
   --bf: #fafafa;
 }
 .b-org {
-  --b: #5b3fd6;
+  --b: #9333ea;
   --bf: #ffffff;
 }
 .b-net {
@@ -748,7 +730,7 @@ p {
   display: inline-flex;
 }
 .brands:has(#brand-org:checked) .stage {
-  --b: #5b3fd6;
+  --b: #9333ea;
   --bf: #ffffff;
 }
 .brands:has(#brand-net:checked) .stage {
@@ -782,7 +764,7 @@ p {
   }
 }
 
-/* ---------- Assistants: the teal field ---------- */
+/* ---------- Assistants: the ink band ---------- */
 
 .field {
   background: var(--field);
@@ -820,25 +802,6 @@ p {
 }
 .assist .fields dd strong {
   font-weight: 650;
-}
-.assist-facts {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.875rem;
-  max-width: 34rem;
-}
-.assist-facts li {
-  display: grid;
-  grid-template-columns: 1.25rem 1fr;
-  gap: 0.75rem;
-  align-items: start;
-}
-.assist-facts svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-top: 0.2rem;
 }
 .field a {
   color: var(--on-field);
@@ -889,8 +852,9 @@ p {
   height: 1.5rem;
   padding: 0 0.5rem;
   border-radius: 6px;
-  background: color-mix(in oklab, var(--teal) 14%, transparent);
-  color: var(--teal-text);
+  background: var(--paper-2);
+  color: var(--ink);
+  outline: 1px solid var(--rule);
   font-size: 0.8125rem;
   font-weight: 560;
 }
@@ -950,58 +914,6 @@ p {
   color: var(--on-field-2);
 }
 
-/* ---------- Features: the folder list ---------- */
-
-.folders {
-  display: grid;
-  gap: 2.5rem 4rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-@media (min-width: 48rem) {
-  .folders {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-.folder h3 {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--ink);
-  font-size: 1.0625rem;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-}
-.folder h3 svg {
-  width: 1.125rem;
-  height: 1.125rem;
-}
-.folder ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.folder li {
-  display: grid;
-  grid-template-columns: minmax(0, 11rem) 1fr;
-  gap: 0.25rem 1.25rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-.folder li b {
-  font-weight: 600;
-}
-.folder li span {
-  color: var(--muted);
-}
-@media (max-width: 30rem) {
-  .folder li {
-    grid-template-columns: 1fr;
-  }
-}
-
 /* ---------- Attachments: the gallery ---------- */
 
 .attachments {
@@ -1020,28 +932,33 @@ p {
 }
 .gallery {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
   margin-top: clamp(2rem, 4vw, 3rem);
-}
-.gallery .wide {
-  grid-column: 1 / -1;
-}
-@media (min-width: 64rem) {
-  .gallery {
-    grid-template-columns: 2.6fr 1fr 1fr;
-    align-items: end;
-  }
-  .gallery .wide {
-    grid-column: auto;
-  }
 }
 .gallery figure {
   margin: 0;
 }
-.gallery .phone .screen {
+.gallery .screen {
   border-radius: clamp(12px, 3vw, 20px);
   max-width: 20rem;
+}
+/* Phones: the shots scroll sideways instead of shrinking to stamps */
+@media (max-width: 40rem) {
+  .gallery {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+  }
+  .gallery figure {
+    scroll-snap-align: start;
+  }
 }
 .gallery figcaption {
   display: grid;
@@ -1067,166 +984,80 @@ p {
   height: 0.875rem;
 }
 
-/* ---------- Host it ---------- */
+/* ---------- Parts: the suite, delivered one part at a time ---------- */
 
-.host-grid {
+.parts-grid {
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
 }
 @media (min-width: 60rem) {
-  .host-grid {
-    grid-template-columns: 1fr 1.35fr;
+  .parts-grid {
+    grid-template-columns: 1fr 1fr;
     gap: 5rem;
-    align-items: start;
+    align-items: end;
   }
 }
-.needs {
+.parts .actions {
   margin-top: 2rem;
 }
-.needs .fields {
-  font-size: 0.875rem;
-}
-.code {
-  position: relative;
-  border-radius: var(--radius);
-  background: var(--code-bg);
-  color: var(--code-ink);
-  overflow: hidden;
-}
-.code-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 2.75rem;
-  padding: 0 0.5rem 0 1rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--code-muted);
-}
-.copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-height: 2.25rem;
-  padding: 0 0.75rem;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--code-ink);
-  font: 500 0.8125rem var(--sans);
-  cursor: pointer;
-}
-.copy:hover {
-  background: rgb(255 255 255 / 0.1);
-}
-.copy:focus-visible {
-  outline-color: var(--code-ink);
-}
-.copy svg {
-  width: 0.9375rem;
-  height: 0.9375rem;
-}
-.copy .done {
-  display: none;
-}
-.copy[data-copied] .done {
-  display: inline;
-}
-.copy[data-copied] .idle {
-  display: none;
-}
-.code pre {
+.part-list {
+  list-style: none;
   margin: 0;
-  padding: 1.25rem 1rem 1.375rem;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  padding: 0;
   font-family: var(--mono);
-  font-size: 0.8125rem;
-  line-height: 1.75;
-  tab-size: 2;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--rule);
 }
-.code pre::selection,
-.code pre *::selection {
-  background: var(--teal);
-  color: #fff;
-}
-.code .line {
-  display: block;
-  padding-inline-start: 2ch;
-  text-indent: -2ch;
-}
-.code .line::before {
-  content: '$\a0';
-  color: #5fd4c4;
-}
-.code .c {
-  color: var(--code-muted);
-}
-.code .p {
-  color: #5fd4c4;
-  user-select: none;
-}
-.after {
-  margin-top: 1.25rem;
+.part {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px dashed var(--rule);
   color: var(--muted);
 }
-.after a {
+.part-in {
+  border-bottom-style: solid;
   color: var(--ink);
 }
-.host-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-/* ---------- Coming next ---------- */
-
-.next-grid {
-  display: grid;
-  gap: 2rem;
-}
-@media (min-width: 60rem) {
-  .next-grid {
-    grid-template-columns: 1fr 1.35fr;
-    gap: 5rem;
-    align-items: start;
-  }
-}
-.next .section-lede {
-  margin-top: 0.75rem;
-}
-.next .planned {
-  margin: 0;
-  row-gap: 0;
-  font-size: 0.875rem;
-}
-.next .planned dt,
-.next .planned dd {
-  padding: 1rem 0;
-  border-bottom: 1px dashed var(--rule);
-}
-.next .planned dd {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
+.part-in .part-name {
   font-family: var(--sans);
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
-.next .planned dt {
-  line-height: 1.4;
-  padding-top: 1.2rem;
+.part-in .part-state {
+  color: var(--ink);
 }
-.next .planned dd span {
-  flex: none;
-  font-family: var(--mono);
+.redact {
+  display: block;
+  max-width: 100%;
+  height: 1.1em;
+  border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, var(--rule) 0 6px, transparent 6px 10px);
+}
+.part-state {
   font-size: 0.75rem;
-  color: var(--muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .part:not(.part-in) .part-state::after {
+    content: '';
+    display: inline-block;
+    width: 0.4em;
+    height: 0.4em;
+    margin-left: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: middle;
+    animation: transit 2.4s ease-in-out infinite;
+  }
+  .part:nth-child(3) .part-state::after { animation-delay: 0.4s; }
+  .part:nth-child(4) .part-state::after { animation-delay: 0.8s; }
+}
+@keyframes transit {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
 }
 
 /* ---------- Footer: the signature ---------- */
@@ -1246,13 +1077,6 @@ p {
 .nowrap {
   white-space: nowrap;
 }
-.sig {
-  margin-top: 2.5rem;
-  font-family: var(--mono);
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--on-field-2);
-}
 .foot-big {
   font-size: clamp(2.25rem, 6vw, 4.5rem);
   font-weight: 650;
@@ -1260,20 +1084,6 @@ p {
   line-height: 1;
   max-width: 18ch;
   text-wrap: balance;
-}
-.foot .actions .btn-primary {
-  background: var(--on-field);
-  color: var(--field);
-}
-.foot .actions .btn-primary:hover {
-  background: var(--on-field-2);
-}
-.foot .actions .btn-secondary {
-  border-color: var(--field-rule);
-  color: var(--on-field);
-}
-.foot .actions .btn-secondary:hover {
-  border-color: var(--on-field);
 }
 .foot-meta {
   display: flex;
@@ -1293,4 +1103,139 @@ p {
 }
 .foot-meta a {
   color: var(--on-field);
+}
+
+.shot-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Motion: the message arrives ---------- */
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Header fields land one by one, then the subject, then the body rises under them */
+  .hero-fields > * {
+    animation: arrive 640ms var(--ease-out) both;
+  }
+  .hero-fields > :nth-child(2) { animation-delay: 60ms; }
+  .hero-fields > :nth-child(3) { animation-delay: 140ms; }
+  .hero-fields > :nth-child(4) { animation-delay: 200ms; }
+  .subject-key {
+    animation: arrive 640ms var(--ease-out) 280ms both;
+  }
+  .hero h1 {
+    animation: focus-in 900ms var(--ease-out) 320ms both;
+  }
+  .hero .lede {
+    animation: rise 760ms var(--ease-out) 520ms both;
+  }
+  .hero .actions {
+    animation: rise 760ms var(--ease-out) 640ms both;
+  }
+  .body-shot .screen {
+    animation: lift 1100ms var(--ease-out) 760ms both;
+  }
+  .body-shot .caption {
+    animation: rise 760ms var(--ease-out) 1100ms both;
+  }
+
+  /* Sections settle in as they scroll into view */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 110ms);
+  }
+  .js [data-reveal].in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The Received trace unfolds hop by hop, the way the message travelled */
+  .js .trace .fold {
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+  }
+  .js .trace.in .fold {
+    opacity: 1;
+  }
+  .js .trace.in .fold:nth-of-type(1) { transition-delay: 600ms; }
+  .js .trace.in .fold:nth-of-type(2) { transition-delay: 1000ms; }
+
+  /* The parts list ticks in after its heading */
+  .js .part-list .part {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 700ms var(--ease-out);
+  }
+  .js .part-list.in .part {
+    opacity: 1;
+    transform: none;
+  }
+  .js .part-list.in .part:nth-child(2) { transition-delay: 180ms; }
+  .js .part-list.in .part:nth-child(3) { transition-delay: 300ms; }
+  .js .part-list.in .part:nth-child(4) { transition-delay: 420ms; }
+
+  /* The assistant writes the draft in front of you */
+  .caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 1px;
+    vertical-align: -0.15em;
+    background: currentColor;
+    animation: blink 1s steps(1) infinite;
+  }
+  .typed-done .caret {
+    animation: blink 1s steps(1) 3 forwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateX(-0.5rem);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.5rem);
+    letter-spacing: 0.02em;
+  }
+}
+@keyframes lift {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.98);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+  to {
+    opacity: 0;
+  }
 }

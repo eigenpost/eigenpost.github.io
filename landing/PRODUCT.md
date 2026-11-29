@@ -3,8 +3,10 @@
 <!-- impeccable:product-schema 1 -->
 
 Written from the owner's brief; every fact below is from that brief or from the webmail repository's README
-and user's guide. Owner decisions (2026-11-29): the main action is the install guide, GitHub second; teal may
-own whole bands of the page; the visual world is "Message source" (the page as a mail message).
+and user's guide. Owner decisions (2026-11-29): the main action is the install guide, GitHub second; the visual world is "Message source" (the page as a mail message).
+Owner decision (2026-11-30): too many colours. Imapio is white-label, so the page is black and white like the
+app's own default look, and colour appears only where the example brands are shown. Screenshots show
+Imapio's own look, including messages tiled side by side and compose.
 
 ## Platform
 
@@ -57,8 +59,8 @@ separate docs site (base URL not decided yet). Source: https://github.com/imapio
 
 ## Brand Commitments
 
-- Name: Imapio. The app's own look is a black/white shadcn dashboard with a teal accent by default
-  (`frontend/DESIGN.md` in the webmail repo). The landing page may be stronger but must feel like the same
+- Name: Imapio. The app's own look is a black/white shadcn dashboard; each client's brand adds its own
+  accent, logo and surfaces (`frontend/DESIGN.md` in the webmail repo). The landing page may be stronger but must feel like the same
   product.
 - Voice: plain, confident, short. No explanatory or reassuring prose.
 
