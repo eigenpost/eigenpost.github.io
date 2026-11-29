@@ -1,14 +1,12 @@
 # Builds the landing page and the docs and publishes them on GitHub Pages: the landing page at the root, the docs
 # under /docs/. The docs come from the webmail repository's main branch (the released code), so they change when
-# a release does; the webmail's release workflow, a push here, or a manual run rebuilds them.
+# a release does: the webmail's release steps run this workflow by hand, and a push here rebuilds it too.
 name: pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [webmail-release]
 
 permissions:
   contents: read
