@@ -1,0 +1,44 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('imapio-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <Fragment set:html={`<!--
+THESIS: The page is a mail message: its headers state the facts, its subject is the promise, its body is the real app. Refuses the centred-headline, framed-screenshot, icon-card-grid landing.
+OWN-WORLD: Paper #fafafa / ink #0a0a0a, the app's teal #008579 with a deeper #00766b field that owns whole bands. Geist for the rendered message, Geist Mono for header fields and code only. Hairline rules, 12px radii, no shadows.
+STORY: A self-hoster sees in one header block what Imapio is, where mail lives, and what assistants may do; looks at the real app; copies the install; opens the docs.
+FIRST VIEWPORT: Top bar (mark, Docs, GitHub, theme). Header fields From/To/Version in mono, then the Subject set monumental, a one-line lede, Install guide (teal) beside Source; the real inbox rises under the fold line.
+FORM: Message source, candidate 1 of 7 (owner's choice over the roll), seed 69d69343.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`} />
+    <slot />
+  </body>
+</html>

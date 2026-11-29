@@ -2,8 +2,9 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Written from the owner's brief, passed on by the lead agent; no interview was possible from inside a
-sub-agent. Every fact below is from that brief or from the webmail repository's README and user's guide.
+Written from the owner's brief; every fact below is from that brief or from the webmail repository's README
+and user's guide. Owner decisions (2026-11-29): the main action is the install guide, GitHub second; teal may
+own whole bands of the page; the visual world is "Message source" (the page as a mail message).
 
 ## Platform
 
@@ -11,8 +12,9 @@ web
 
 ## Stack
 
-Delegated: Astro (static output, no client framework), pnpm, exact versions pinned. Chosen because the page
-is one static document with no state, and Astro emits plain HTML and CSS with no runtime.
+Astro 7.4.13 (static output, no client framework), pnpm, exact versions pinned, the same versions as the docs
+site. `pnpm dev`, `pnpm build` (to `dist/`). Addresses live in `site.config.mjs` (`DOCS_BASE`, overridable with
+`IMAPIO_DOCS_BASE`). The only scripts are the theme toggle and the copy button.
 
 ## Users
 
@@ -62,7 +64,7 @@ separate docs site (base URL not decided yet). Source: https://github.com/imapio
 
 ## Evidence on Hand
 
-- Real screenshots with demo data only: `public/shots/` (desktop light, desktop dark, phone list, phone
+- Real screenshots with demo data only: `src/assets/shots/` (desktop light, desktop dark, phone list, phone
   message), copied from the webmail repo's `docs/images/`.
 - No testimonials, customer logos, user counts or benchmarks exist; none may be invented.
 
