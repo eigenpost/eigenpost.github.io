@@ -1,0 +1,22 @@
+---
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import { LANDING_URL } from '../../site.config.mjs';
+---
+
+<a class="website" href={LANDING_URL}>Website</a>
+<Default />
+
+<style>
+  .website {
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.375rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+  .website:hover {
+    color: var(--sl-color-white);
+    background: var(--imapio-hover);
+  }
+</style>
