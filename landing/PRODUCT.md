@@ -1,0 +1,79 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+Written from the owner's brief, passed on by the lead agent; no interview was possible from inside a
+sub-agent. Every fact below is from that brief or from the webmail repository's README and user's guide.
+
+## Platform
+
+web
+
+## Stack
+
+Delegated: Astro (static output, no client framework), pnpm, exact versions pinned. Chosen because the page
+is one static document with no state, and Astro emits plain HTML and CSS with no runtime.
+
+## Users
+
+- People who run their own mail, or a small organisation's, and want a good webmail on top of the IMAP
+  server they already have. They read the page, then decide whether to install.
+- Operators who serve several domains (white-label) and need each to carry its own name, logo and colours.
+- Contributors and the curious, arriving from GitHub.
+
+## Product Purpose
+
+Imapio is a self-hosted mail suite; this release is its webmail: a webmail for the mail accounts people
+already have, on any IMAP server. Success for the landing page: a visitor understands that in seconds, sees
+the real app, and either reads the docs or goes to the source.
+
+## Positioning
+
+- Works on any IMAP server the visitor already runs; it does not replace the mail server.
+- Mail stays on the mail server; Imapio stores only its own users, sessions and sealed passwords.
+- One install, several domains, each with its own look.
+- AI assistants (Claude, ChatGPT, any MCP client) can search, read and draft through the visitor's own
+  Imapio, but can never send or delete: a person sends.
+- Free software under the AGPL.
+
+## Operating Context
+
+Self-hosters evaluate by reading the feature list, looking at screenshots, and judging the install step.
+The published image is `ghcr.io/imapio/webmail` for x86 and ARM, run with Docker or Podman. Docs live on a
+separate docs site (base URL not decided yet). Source: https://github.com/imapio/webmail.
+
+## Capabilities and Constraints
+
+- Features: conversations, rich text, attachments, signatures, drafts, scheduled send, contacts; server
+  filters and auto-reply; list filters beside search; undo for every move; drag and drop; keyboard
+  shortcuts; installable app with offline reading and push notifications; works on phones; 13 languages,
+  including Arabic right to left; several accounts in a click.
+- New in 0.5.0: AI assistants over MCP (search, read, draft; never send or delete).
+- Coming next (must be labelled as not yet shipped): sign in with Google and Microsoft accounts;
+  one-command setup; an operator dashboard.
+- Undecided: the site's domain, the docs base URL.
+
+## Brand Commitments
+
+- Name: Imapio. The app's own look is a black/white shadcn dashboard with a teal accent by default
+  (`frontend/DESIGN.md` in the webmail repo). The landing page may be stronger but must feel like the same
+  product.
+- Voice: plain, confident, short. No explanatory or reassuring prose.
+
+## Evidence on Hand
+
+- Real screenshots with demo data only: `public/shots/` (desktop light, desktop dark, phone list, phone
+  message), copied from the webmail repo's `docs/images/`.
+- No testimonials, customer logos, user counts or benchmarks exist; none may be invented.
+
+## Product Principles
+
+1. Say only what the software does today; label what is coming.
+2. Show the real app rather than describing it.
+3. The visitor's mail server stays the source of truth; the page never implies Imapio hosts mail.
+4. Respect the self-hoster's time: the install is visible on the page.
+
+## Accessibility & Inclusion
+
+WCAG 2.2 AA. Light and dark. Phone first. The product ships in 13 languages including right to left; the
+page itself is English for now.
