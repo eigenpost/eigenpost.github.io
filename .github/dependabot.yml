@@ -1,0 +1,20 @@
+# Weekly dependency updates. Minor and patch updates come as one pull request per ecosystem; a major
+# version comes alone, since it is the one likely to need changes.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directories: [/landing, /docs]
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
