@@ -2,8 +2,8 @@
 // single source of truth: this reads it through git at one ref (only tracked files, so private planning files
 // never leak), never writes to it, and rewrites links and image paths for the site's routes.
 //
-//   IMAPIO_WEBMAIL_PATH  the webmail checkout (default ../imapio next to this repository)
-//   IMAPIO_WEBMAIL_REF   the ref to read (default origin/main, then main)
+//   EIGENPOST_WEBMAIL_PATH  the webmail checkout (default ../imapio next to this repository)
+//   EIGENPOST_WEBMAIL_REF   the ref to read (default origin/main, then main)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
@@ -26,7 +26,7 @@ function resolveRef() {
       return ref;
     } catch {}
   }
-  throw new Error(`No ref ${tries.join(' or ')} in ${WEBMAIL_PATH}. Set IMAPIO_WEBMAIL_PATH / IMAPIO_WEBMAIL_REF.`);
+  throw new Error(`No ref ${tries.join(' or ')} in ${WEBMAIL_PATH}. Set EIGENPOST_WEBMAIL_PATH / EIGENPOST_WEBMAIL_REF.`);
 }
 
 const ref = resolveRef();
@@ -233,13 +233,13 @@ const nav = [
   {
     id: 'use',
     label: 'Use it',
-    summary: 'Reading, writing and organising mail in Imapio webmail.',
+    summary: 'Reading, writing and organising mail in Eigenpost webmail.',
     items: section('docs/guide/README.md', 'docs/guide/').map((p, i) => item(p, i === 0 ? 'Overview' : undefined)),
   },
   {
     id: 'host',
     label: 'Host it',
-    summary: 'Installing and running Imapio webmail for your mailboxes.',
+    summary: 'Installing and running Eigenpost webmail for your mailboxes.',
     items: section('docs/hosting/README.md', 'docs/hosting/').map((p, i) => item(p, i === 0 ? 'Overview' : undefined)),
   },
   {

@@ -57,7 +57,7 @@ function groups(s: Section): { label?: string; items: Item[] }[] {
   ))}
 
   <p class="source">
-    Rendered from <a href={`${GITHUB_URL}/tree/${nav.commit}/docs`}>imapio/webmail</a>,
+    Rendered from <a href={`${GITHUB_URL}/tree/${nav.commit}/docs`}>eigenpost/webmail</a>,
     <code>main</code> at <code>{nav.commit}</code>.
   </p>
 </div>
@@ -88,14 +88,14 @@ function groups(s: Section): { label?: string; items: Item[] }[] {
     transition: border-color 120ms ease-out, background-color 120ms ease-out;
   }
   .folder:hover {
-    background: var(--imapio-hover);
+    background: var(--eigenpost-hover);
     border-color: var(--sl-color-gray-4);
   }
   .count {
     min-width: 1.5rem;
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
-    background: var(--imapio-muted);
+    background: var(--eigenpost-muted);
     color: var(--sl-color-gray-3);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
@@ -172,7 +172,7 @@ function groups(s: Section): { label?: string; items: Item[] }[] {
     transition: background-color 120ms ease-out;
   }
   .rows a:hover {
-    background: var(--imapio-hover);
+    background: var(--eigenpost-hover);
   }
   .rows a:hover .title {
     color: var(--sl-color-text-accent);

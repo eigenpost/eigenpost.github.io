@@ -28,10 +28,10 @@ export default defineConfig({
   outDir: './dist',
   integrations: [
     starlight({
-      title: 'Imapio Docs',
-      description: 'Documentation for Imapio webmail: using it, hosting it, and building on it.',
+      title: 'Eigenpost Docs',
+      description: 'Documentation for Eigenpost webmail: using it, hosting it, and building on it.',
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'Imapio webmail on GitHub', href: GITHUB_URL }],
+      social: [{ icon: 'github', label: 'Eigenpost webmail on GitHub', href: GITHUB_URL }],
       sidebar,
       customCss: [
         '@fontsource-variable/geist',
@@ -52,11 +52,11 @@ export default defineConfig({
           codeFontFamily: 'var(--sl-font-mono)',
           codeFontSize: '0.8125rem',
           codeLineHeight: '1.6',
-          codeBackground: 'var(--imapio-code-bg)',
+          codeBackground: 'var(--eigenpost-code-bg)',
           frames: {
             frameBoxShadowCssValue: 'none',
-            editorBackground: 'var(--imapio-code-bg)',
-            terminalBackground: 'var(--imapio-code-bg)',
+            editorBackground: 'var(--eigenpost-code-bg)',
+            terminalBackground: 'var(--eigenpost-code-bg)',
             inlineButtonBorder: 'var(--sl-color-hairline-light)',
             inlineButtonBackground: 'var(--sl-color-bg)',
             inlineButtonForeground: 'var(--sl-color-text)',

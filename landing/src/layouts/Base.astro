@@ -27,7 +27,7 @@ const { title, description } = Astro.props;
       // Hide what scrolls into view only when the script that shows it again will run.
       document.documentElement.classList.add('js');
       try {
-        const t = localStorage.getItem('imapio-theme');
+        const t = localStorage.getItem('eigenpost-theme');
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
       } catch {}
     </script>
@@ -35,8 +35,8 @@ const { title, description } = Astro.props;
   <body>
     <Fragment set:html={`<!--
 THESIS: The page is a mail message: its headers state the facts, its subject is the promise, its body is the real app. Refuses the centred-headline, framed-screenshot, icon-card-grid landing.
-OWN-WORLD: Paper #fafafa / ink #0a0a0a and ink bands, Imapio's own white-label black and white; colour lives only in the example-brands section. Geist for the rendered message, Geist Mono for header fields and code only. Hairline rules, 12px radii, no shadows.
-STORY: A self-hoster sees in one header block what Imapio is, where mail lives, and what assistants may do; looks at the real app; copies the install; opens the docs.
+OWN-WORLD: Paper #fafafa / ink #0a0a0a and ink bands, Eigenpost's own white-label black and white; colour lives only in the example-brands section. Geist for the rendered message, Geist Mono for header fields and code only. Hairline rules, 12px radii, no shadows.
+STORY: A self-hoster sees in one header block what Eigenpost is, where mail lives, and what assistants may do; looks at the real app; copies the install; opens the docs.
 FIRST VIEWPORT: Top bar (mark, Docs, GitHub, theme). Header fields From/To/Version in mono, then the Subject set monumental, a one-line lede, Install guide (ink) beside Source; the real app, two messages and a draft tiled, rises under the fold line.
 FORM: Message source, candidate 1 of 7 (owner's choice over the roll), seed 69d69343.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

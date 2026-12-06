@@ -1,4 +1,4 @@
-/* Imapio landing: the page as a mail message. Black and white, like the app's own look;
+/* Eigenpost landing: the page as a mail message. Black and white, like the app's own look;
    colour appears only where the example brands are shown. */
 
 :root {
@@ -696,7 +696,7 @@ p {
     --bf: #171717;
   }
 }
-/* example.com is Imapio's own default: black on light, white on dark */
+/* example.com is Eigenpost's own default: black on light, white on dark */
 :root[data-theme='dark'] .stage {
   --b: #ededed;
   --bf: #171717;

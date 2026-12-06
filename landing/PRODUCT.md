@@ -4,9 +4,9 @@
 
 Written from the owner's brief; every fact below is from that brief or from the webmail repository's README
 and user's guide. Owner decisions (2026-11-29): the main action is the install guide, GitHub second; the visual world is "Message source" (the page as a mail message).
-Owner decision (2026-11-30): too many colours. Imapio is white-label, so the page is black and white like the
+Owner decision (2026-11-30): too many colours. Eigenpost is white-label, so the page is black and white like the
 app's own default look, and colour appears only where the example brands are shown. Screenshots show
-Imapio's own look, including messages tiled side by side and compose.
+Eigenpost's own look, including messages tiled side by side and compose.
 
 ## Platform
 
@@ -16,7 +16,7 @@ web
 
 Astro 7.4.13 (static output, no client framework), pnpm, exact versions pinned, the same versions as the docs
 site. `pnpm dev`, `pnpm build` (to `dist/`). Addresses live in `site.config.mjs` (`DOCS_BASE`, overridable with
-`IMAPIO_DOCS_BASE`). The only scripts are the theme toggle and the copy button.
+`EIGENPOST_DOCS_BASE`). The only scripts are the theme toggle and the copy button.
 
 ## Users
 
@@ -27,24 +27,24 @@ site. `pnpm dev`, `pnpm build` (to `dist/`). Addresses live in `site.config.mjs`
 
 ## Product Purpose
 
-Imapio is a self-hosted mail suite; this release is its webmail: a webmail for the mail accounts people
+Eigenpost is a self-hosted mail suite; this release is its webmail: a webmail for the mail accounts people
 already have, on any IMAP server. Success for the landing page: a visitor understands that in seconds, sees
 the real app, and either reads the docs or goes to the source.
 
 ## Positioning
 
 - Works on any IMAP server the visitor already runs; it does not replace the mail server.
-- Mail stays on the mail server; Imapio stores only its own users, sessions and sealed passwords.
+- Mail stays on the mail server; Eigenpost stores only its own users, sessions and sealed passwords.
 - One install, several domains, each with its own look.
 - AI assistants (Claude, ChatGPT, any MCP client) can search, read and draft through the visitor's own
-  Imapio, but can never send or delete: a person sends.
+  Eigenpost, but can never send or delete: a person sends.
 - Free software under the AGPL.
 
 ## Operating Context
 
 Self-hosters evaluate by reading the feature list, looking at screenshots, and judging the install step.
-The published image is `ghcr.io/imapio/webmail` for x86 and ARM, run with Docker or Podman. Docs live on a
-separate docs site (base URL not decided yet). Source: https://github.com/imapio/webmail.
+The published image is `ghcr.io/eigenpost/webmail` for x86 and ARM, run with Docker or Podman. Docs live on a
+separate docs site (base URL not decided yet). Source: https://github.com/eigenpost/webmail.
 
 ## Capabilities and Constraints
 
@@ -59,7 +59,7 @@ separate docs site (base URL not decided yet). Source: https://github.com/imapio
 
 ## Brand Commitments
 
-- Name: Imapio. The app's own look is a black/white shadcn dashboard; each client's brand adds its own
+- Name: Eigenpost. The app's own look is a black/white shadcn dashboard; each client's brand adds its own
   accent, logo and surfaces (`frontend/DESIGN.md` in the webmail repo). The landing page may be stronger but must feel like the same
   product.
 - Voice: plain, confident, short. No explanatory or reassuring prose.
@@ -74,7 +74,7 @@ separate docs site (base URL not decided yet). Source: https://github.com/imapio
 
 1. Say only what the software does today; label what is coming.
 2. Show the real app rather than describing it.
-3. The visitor's mail server stays the source of truth; the page never implies Imapio hosts mail.
+3. The visitor's mail server stays the source of truth; the page never implies Eigenpost hosts mail.
 4. Respect the self-hoster's time: the install is visible on the page.
 
 ## Accessibility & Inclusion

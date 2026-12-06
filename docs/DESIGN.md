@@ -1,9 +1,9 @@
 ---
-name: Imapio Docs
-description: The documentation site for Imapio webmail.
+name: Eigenpost Docs
+description: The documentation site for Eigenpost webmail.
 ---
 
-# Design System: Imapio Docs
+# Design System: Eigenpost Docs
 
 ## Overview
 

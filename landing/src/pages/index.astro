@@ -18,25 +18,25 @@ const phoneSizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 72vw';
 
 const install = docs('hosting/install/');
 
-const boundary = '--=_imapio-' + VERSION;
+const boundary = '--=_eigenpost-' + VERSION;
 // The suite arrives in parts; only the first is out. The rest stay unnamed until they ship.
 const pending = [9, 12, 7];
 ---
 <Base
-  title="Imapio: mail of your own"
-  description="Self-hosted webmail for the mail server you already run. The first part of Imapio, a mail suite of your own."
+  title="Eigenpost: mail of your own"
+  description="Self-hosted webmail for the mail server you already run. The first part of Eigenpost, a mail suite of your own."
 >
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Imapio, home">
+      <a class="brand" href="/" aria-label="Eigenpost, home">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <rect class="mark-tile" width="32" height="32" rx="7"></rect>
           <circle class="mark-glyph" cx="16" cy="9" r="2.75"></circle>
           <rect class="mark-glyph" x="13.5" y="14" width="5" height="11" rx="1"></rect>
         </svg>
-        Imapio
+        Eigenpost
       </a>
       <nav aria-label="Site">
         <a href={docs()}><Icon name="book" class="hide-sm" />Docs</a>
@@ -84,7 +84,7 @@ const pending = [9, 12, 7];
               dark={desktopDark}
               widths={[1200, 1800, 2400, 3200]}
               sizes="(min-width: 80rem) 76rem, 94vw"
-              alt="Imapio with two messages open side by side and a new message tiled under the second."
+              alt="Eigenpost with two messages open side by side and a new message tiled under the second."
               eager
             />
           </div>
@@ -97,13 +97,13 @@ const pending = [9, 12, 7];
       <div class="wrap stays">
         <div data-reveal>
           <h2 id="stays">Your mail stays where it is.</h2>
-          <p class="section-lede">Imapio is the window, not the vault.</p>
+          <p class="section-lede">Eigenpost is the window, not the vault.</p>
         </div>
         <dl class="fields trace" data-reveal style="--i:1">
           <dt>Received:</dt>
           <dd>
             from <span class="hop">imap.example.com</span> (your mail server)
-            <span class="fold">by <span class="hop">mail.example.com</span> (Imapio)</span>
+            <span class="fold">by <span class="hop">mail.example.com</span> (Eigenpost)</span>
             <span class="fold">for &lt;you@example.com&gt;</span>
           </dd>
         </dl>
@@ -178,7 +178,7 @@ const pending = [9, 12, 7];
             muted
             loop
             playsinline
-            aria-label="The same inbox in Imapio's own dark look and in four example brands, one after another."
+            aria-label="The same inbox in Eigenpost's own dark look and in four example brands, one after another."
           ></video>
         </div>
         <p class="caption">The same inbox, five looks. Example brands, demo mail.</p>
@@ -254,7 +254,7 @@ const pending = [9, 12, 7];
             <dd>multipart/mixed; parts={pending.length + 1}</dd>
           </dl>
           <h2 id="parts">The first part has arrived.</h2>
-          <p class="section-lede">Imapio is a whole mail system of your own, delivered in parts. This one is the webmail.</p>
+          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts. This one is the webmail.</p>
           <div class="actions">
             <a class="btn btn-primary" href={install}>Install the webmail <Icon name="arrow" /></a>
             <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
@@ -305,7 +305,7 @@ const pending = [9, 12, 7];
       const t = dark() ? 'light' : 'dark';
       root.dataset.theme = t;
       try {
-        localStorage.setItem('imapio-theme', t);
+        localStorage.setItem('eigenpost-theme', t);
       } catch {
         /* private mode: the choice lasts this visit */
       }

@@ -1,5 +1,5 @@
 /*
- * Imapio's own look on Starlight: the app's shadcn neutral tokens (webmail frontend/src/index.css), Geist,
+ * Eigenpost's own look on Starlight: the app's shadcn neutral tokens (webmail frontend/src/index.css), Geist,
  * and the teal accent. Starlight's dark theme is :root, its light theme [data-theme='light'].
  * Contrast (WCAG 2): light teal text #00736a on white 5.74, on #f5f5f5 5.26; teal fill #008579 under white
  * 4.53. Dark teal text #3cc4b6 on #0a0a0a 9.20, on #262626 7.04; fill #2bb3a6 under #0a0a0a 7.64.
@@ -37,11 +37,11 @@
   --sl-color-hairline-shade: rgb(255 255 255 / 0.06);
   --sl-color-backdrop-overlay: rgb(0 0 0 / 0.6);
 
-  --imapio-muted: #262626;
-  --imapio-hover: rgb(255 255 255 / 0.06);
-  --imapio-code-bg: #111111;
-  --imapio-selection: rgb(43 179 166 / 0.35);
-  --imapio-scroll-thumb: #4a4a4a;
+  --eigenpost-muted: #262626;
+  --eigenpost-hover: rgb(255 255 255 / 0.06);
+  --eigenpost-code-bg: #111111;
+  --eigenpost-selection: rgb(43 179 166 / 0.35);
+  --eigenpost-scroll-thumb: #4a4a4a;
 
   --sl-text-body: 1rem;
   --sl-line-height: 1.7;
@@ -82,11 +82,11 @@
   --sl-color-hairline-shade: #ededed;
   --sl-color-backdrop-overlay: rgb(0 0 0 / 0.1);
 
-  --imapio-muted: #f5f5f5;
-  --imapio-hover: #f5f5f5;
-  --imapio-code-bg: #fafafa;
-  --imapio-selection: rgb(0 133 121 / 0.18);
-  --imapio-scroll-thumb: #d1d1d1;
+  --eigenpost-muted: #f5f5f5;
+  --eigenpost-hover: #f5f5f5;
+  --eigenpost-code-bg: #fafafa;
+  --eigenpost-selection: rgb(0 133 121 / 0.18);
+  --eigenpost-scroll-thumb: #d1d1d1;
 
   --sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
   --sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12);
@@ -94,10 +94,10 @@
 
 /* Browser surfaces. */
 ::selection {
-  background: var(--imapio-selection);
+  background: var(--eigenpost-selection);
 }
 html {
-  scrollbar-color: var(--imapio-scroll-thumb) transparent;
+  scrollbar-color: var(--eigenpost-scroll-thumb) transparent;
   -webkit-tap-highlight-color: transparent;
 }
 body {
@@ -130,7 +130,7 @@ site-search button[data-open-modal]:hover {
   color: var(--sl-color-white);
 }
 site-search button[data-open-modal] kbd {
-  background: var(--imapio-muted);
+  background: var(--eigenpost-muted);
   border-radius: 0.25rem;
   font-family: var(--sl-font);
 }
@@ -156,13 +156,13 @@ site-search button[data-open-modal] kbd {
   line-height: 1.4;
 }
 .sidebar-content a:hover {
-  background: var(--imapio-hover);
+  background: var(--eigenpost-hover);
   color: var(--sl-color-white);
 }
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:hover,
 .sidebar-content a[aria-current='page']:focus {
-  background: var(--imapio-muted);
+  background: var(--eigenpost-muted);
   color: var(--sl-color-text-accent);
   font-weight: 500;
 }
@@ -170,7 +170,7 @@ site-search button[data-open-modal] kbd {
   border-radius: 0.25rem;
 }
 .sidebar-content summary:hover {
-  background: var(--imapio-hover);
+  background: var(--eigenpost-hover);
 }
 
 /* Reading. */
@@ -251,7 +251,7 @@ site-search button[data-open-modal] kbd {
   border-bottom: 0;
 }
 .sl-markdown-content th:not(:where(.not-content *)) {
-  background: var(--imapio-muted);
+  background: var(--eigenpost-muted);
   color: var(--sl-color-white);
   font-weight: 600;
   text-align: start;
@@ -298,7 +298,7 @@ starlight-toc a[aria-current='true']:hover {
 }
 .pagination-links a:hover {
   border-color: var(--sl-color-gray-4);
-  background: var(--imapio-hover);
+  background: var(--eigenpost-hover);
 }
 .pagination-links .link-title {
   color: var(--sl-color-white);
@@ -334,13 +334,13 @@ site-search dialog {
   --pagefind-ui-font: var(--sl-font);
   --pagefind-ui-border: var(--sl-color-hairline-light);
   --pagefind-ui-border-radius: 0.5rem;
-  --pagefind-ui-tag: var(--imapio-muted);
+  --pagefind-ui-tag: var(--eigenpost-muted);
 }
 #starlight__search .pagefind-ui__result-link {
   color: var(--sl-color-white);
 }
 #starlight__search mark {
-  background: var(--imapio-selection);
+  background: var(--eigenpost-selection);
   color: inherit;
 }
 
@@ -379,9 +379,9 @@ site-search dialog {
   box-shadow: none;
 }
 .sl-menu-button:hover {
-  background-color: var(--imapio-hover);
+  background-color: var(--eigenpost-hover);
 }
 .sl-menu-button:has(~ :popover-open) {
-  background-color: var(--imapio-muted);
+  background-color: var(--eigenpost-muted);
   color: var(--sl-color-white);
 }

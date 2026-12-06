@@ -1,6 +1,6 @@
-# Imapio docs
+# Eigenpost docs
 
-The documentation site for Imapio webmail, built with Astro Starlight. The content is not here: it is the
+The documentation site for Eigenpost webmail, built with Astro Starlight. The content is not here: it is the
 webmail repository's Markdown (`docs/`, `CONTRIBUTING.md`, `SECURITY.md`), read through git at build time.
 
 ```sh
@@ -20,14 +20,14 @@ home page (`src/content/docs/index.mdx`) lives here.
 
 | Variable | Default |
 |---|---|
-| `IMAPIO_WEBMAIL_PATH` | `../imapio` next to this repository |
-| `IMAPIO_WEBMAIL_REF` | `origin/main`, then `main` |
+| `EIGENPOST_WEBMAIL_PATH` | `../imapio` next to this repository |
+| `EIGENPOST_WEBMAIL_REF` | `origin/main`, then `main` |
 
 ## Addresses
 
 `site.config.mjs` holds the site URL, the docs base (`/docs`), the landing page link and the GitHub link.
 GitHub Pages serves the landing page at the root and these docs under `/docs/`. The default
-`https://imapio.github.io` assumes a repository named `imapio.github.io`; with a custom domain, set
+`https://eigenpost.github.io` assumes a repository named `eigenpost.github.io`; with a custom domain, set
 `SITE_URL` there.
 
 Suggestions for the webmail docs' own organisation are in [SOURCE-SUGGESTIONS.md](SOURCE-SUGGESTIONS.md).
