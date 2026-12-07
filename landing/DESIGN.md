@@ -2,22 +2,26 @@
 name: Eigenpost landing
 description: The page as a mail message; headers state the facts, the subject is the promise, the body is the real app.
 colors:
-  paper: "#fafafa"
-  paper-2: "#f0f0ef"
-  ink: "#0a0a0a"
-  muted: "#5f5f5f"
-  rule: "#e2e2e0"
-  field: "#0a0a0a"
-  on-field: "#fafafa"
-  on-field-2: "#a3a3a3"
-  field-dark: "#171717"
-  brand-org: "#9333ea"
-  brand-net: "#c2410c"
-  paper-dark: "#0a0a0a"
-  paper-2-dark: "#141414"
-  ink-dark: "#fafafa"
-  muted-dark: "#a3a3a3"
-  rule-dark: "#262626"
+  paper: "#f7f5f0"
+  paper-2: "#ece8df"
+  ink: "#1f3d34"
+  muted: "#56615c"
+  rule: "#e0dbd0"
+  field: "#1f3d34"
+  on-field: "#f7f5f0"
+  on-field-2: "#b9c4bd"
+  highlight: "#e4572e"
+  on-highlight: "#ffffff"
+  code-bg: "#1b1d1c"
+  brand-org: "#7a3b69"
+  brand-net: "#2f5d8a"
+  paper-dark: "#141514"
+  paper-2-dark: "#1b1d1c"
+  ink-dark: "#eceae5"
+  muted-dark: "#9c9f9b"
+  rule-dark: "#2a2d2b"
+  highlight-dark: "#ff6b42"
+  on-highlight-dark: "#141514"
 typography:
   display:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
@@ -52,13 +56,13 @@ spacing:
   max: "76rem"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
+    backgroundColor: "{colors.highlight}"
+    textColor: "{colors.on-highlight}"
     rounded: "{rounded.button}"
     height: "3rem"
     padding: "0 1.25rem"
   button-primary-hover:
-    backgroundColor: "color-mix(in oklab, {colors.ink} 80%, {colors.paper})"
+    backgroundColor: "color-mix(in oklab, {colors.highlight} 85%, {colors.ink})"
   button-secondary:
     textColor: "{colors.ink}"
     rounded: "{rounded.button}"
@@ -72,36 +76,40 @@ components:
 # Design System: Eigenpost landing
 
 Recorded from the built page (`src/styles/site.css`, `src/pages/index.astro`) on 2026-11-29; recoloured
-to black and white on 2026-11-30. Documented
+to black and white on 2026-11-30, then to Eigenpost's own palette (pine, paper, vermilion) on 2026-12-07. Documented
 inline by the building session, not by a separate documenter.
 
 ## Overview
 
 The page is one mail message. Facts are set as header fields (`From:`, `Received:`, `X-May:`,
 `Content-Type:`, `X-Planned:`), the promise is the `Subject:` set very large, and the real app is the
-body. It shares the webmail's ground (black and white, Geist, hairlines, 12px radii, no drop shadows).
-Eigenpost is white-label: its own look is black and white, and colour belongs to each client's brand, so the
-page shows colour only in the example-brands section. Light and dark follow the system, with a toggle that stores the choice.
+body. It shares the webmail's ground (Geist, hairlines, 12px radii, no drop shadows). Eigenpost's own
+palette is pine ink on warm paper with vermilion for the one thing to act on; each client's brand replaces
+it with its own colours, shown in the example-brands section. Light and dark follow the system, with a toggle that stores the choice.
 
 ## Colors
 
 ### Neutral
 - paper / paper-2 / ink / muted / rule, with dark counterparts. `paper-2` is the one secondary surface
   (trace block, sign-in stage, Attachments band).
-- Primary buttons, focus rings, selection and emphasis are ink on paper (paper on ink in dark).
-- **field** `#0a0a0a` (dark theme `#171717`): the full-width bands (assistants, footer). On it: `on-field`
-  for text, `on-field-2` `#a3a3a3` for secondary text (8:1), white at 16% for rules.
+- Focus rings, selection and emphasis are ink on paper (paper on ink in dark).
+- **highlight** `#e4572e` (dark `#ff6b42`): vermilion, only for the primary button and the lower chevron
+  of the mark. One per view.
+- **field** `#1f3d34` (pine, both themes): the full-width bands (assistants, footer). On it: `on-field`
+  for text, `on-field-2` `#b9c4bd` for secondary text, paper at 18% for rules.
 
 ### Example brands
-- `brand-org` `#9333ea` (Plum) and `brand-net` `#c2410c` (Ember) drive the sign-in stage; example.com is
-  Eigenpost's own black and white. The looks video under the picker cycles Eigenpost's own dark look and four
+- `brand-org` `#7a3b69` (Plum) and `brand-net` `#2f5d8a` (Harbour) drive the sign-in stage; example.com is
+  Eigenpost's own pine and paper. The looks video under the picker cycles Eigenpost's own dark look and four
   example brands.
 
 ### Named Rules
-- **Colour is the client's.** Nothing of Eigenpost's own is coloured. Colour appears only inside the
-  example-brands section, and it is always labelled as an example.
+- **One vermilion.** The highlight marks the one thing to act on (the primary button) and the mark's
+  lower chevron; nothing else.
+- **Example brands are labelled.** Other colours appear only in the example-brands section, always labelled
+  as examples.
 - **Screenshots are the default look.** Every screenshot outside the brands section shows Eigenpost's own
-  black and white, light or dark to match the page theme.
+  look, light or dark to match the page theme.
 
 ## Typography
 
@@ -134,9 +142,12 @@ for the example-domain radios. Phone screenshots round to 20px.
 ## Components
 
 - **Header fields** (`dl.fields`): two-column grid, muted key, ink value; continuation lines fold under the value.
-- **Buttons**: primary ink, secondary outlined; 3rem tall.
+- **Wordmark**: "eigenpost" in Geist SemiBold with the two-chevron mark as the dot of the i
+  (`Wordmark.astro`); the favicon is the mark on a pine tile.
+- **Buttons**: primary vermilion, secondary outlined; 3rem tall.
 - **Screens**: real screenshots with a rule outline, captioned in mono; each in a light and a dark capture
-  (`Shot.astro`), swapped by theme. The hero shows two messages and a draft tiled side by side; the gallery
+  (`Shot.astro`), swapped by theme. The hero is a looping walkthrough video (two messages and a draft
+  tiled side by side, then the calendar), a still for reduced motion; the gallery
   three phone shots (folders, message, compose), scrolling sideways on phones.
 - **Folder lists**: feature groups headed by an icon and a 1px ink rule, rows split by hairlines.
 - **Code**: near-black block with a mono title bar and Copy; lines wrap with a hanging `$` prompt.
@@ -147,4 +158,4 @@ for the example-domain radios. Phone screenshots round to 20px.
 - Do state only what the webmail does today; label anything later as planned.
 - Do use example.com/org/net for every hostname and address.
 - Don't add counts, section numbers or labels above headings.
-- Don't colour anything of Eigenpost's own; colour only in the example-brands section.
+- Don't add colours beyond the palette; other colours only in the example-brands section.

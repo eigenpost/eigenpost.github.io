@@ -45,8 +45,8 @@ the page from the home page or search in seconds, and can read and copy from it 
 
 ## Brand Commitments
 
-- Same product as the app: black/white shadcn look, Geist, teal accent (the dev brand's `#008579`), per
-  `frontend/DESIGN.md` in the webmail repo. One visual language; no one-off themed screens.
+- Same product as the app: shadcn look in Eigenpost's palette (pine, warm paper, vermilion), Geist, the
+  wordmark from the landing page. One visual language; no one-off themed screens.
 - Voice: plain, short, no explanatory or reassuring prose.
 
 ## Evidence on Hand

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import Wordmark from '../components/Wordmark.astro';
 import Shot from '../components/Shot.astro';
 import { GITHUB_URL, VERSION, docs } from '../../site.config.mjs';
 import desktopLight from '../assets/shots/desktop-light.png';
@@ -31,11 +32,7 @@ const pending = [9, 12, 7];
   <header class="bar">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Eigenpost, home">
-        <svg viewBox="0 0 32 32" aria-hidden="true">
-          <rect class="mark-tile" width="32" height="32" rx="7"></rect>
-          <g transform="translate(5.768,4.306) scale(0.146175)" fill="none" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"><polyline class="mark-glyph" points="15,60 70,14 125,60"></polyline><polyline class="mark-glyph" points="15,100 70,146 125,100"></polyline></g>
-        </svg>
-        Eigenpost
+        <Wordmark />
       </a>
       <nav aria-label="Site">
         <a href={docs()}><Icon name="book" class="hide-sm" />Docs</a>
@@ -78,6 +75,9 @@ const pending = [9, 12, 7];
             <Shot light={listLight} dark={listDark} widths={[390, 780]} sizes="19rem" alt="The inbox on a phone." eager />
           </div>
           <div class="screen screen-wide">
+            <div class="shot-light"><video class="shot-video walk" src="/shots/walk-light.mp4" poster="/shots/walk-light-poster.webp" width="1600" height="900" autoplay muted loop playsinline aria-label="Eigenpost opening a conversation, tiling a second message beside it, starting a reply and opening the calendar."></video></div>
+            <div class="shot-dark"><video class="shot-video walk" src="/shots/walk-dark.mp4" poster="/shots/walk-dark-poster.webp" width="1600" height="900" autoplay muted loop playsinline aria-label="Eigenpost opening a conversation, tiling a second message beside it, starting a reply and opening the calendar."></video></div>
+            <div class="walk-still">
             <Shot
               light={desktopLight}
               dark={desktopDark}
@@ -86,8 +86,9 @@ const pending = [9, 12, 7];
               alt="Eigenpost with two messages open side by side and a new message tiled under the second."
               eager
             />
+            </div>
           </div>
-          <p class="caption"><span class="cap-wide">Two messages and a draft, side by side. Demo mail.</span><span class="cap-phone">The inbox on a phone. Demo mail.</span></p>
+          <p class="caption"><span class="cap-wide">Messages and a draft side by side, then the calendar. Demo mail.</span><span class="cap-phone">The inbox on a phone. Demo mail.</span></p>
         </div>
       </div>
     </section>
