@@ -1,11 +1,13 @@
 # Builds the landing page and the docs and publishes them on GitHub Pages: the landing page at the root, the docs
 # under /docs/. The docs come from the webmail repository's main branch (the released code), so they change when
 # a release does: the webmail's release steps run this workflow by hand, and a push here rebuilds it too.
+# A pull request runs the build alone: main's protection requires it, and only main publishes.
 name: pages
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -13,8 +15,9 @@ permissions:
   pages: write
   id-token: write
 
+# Publishing runs one at a time; a pull request's build only replaces its own earlier run.
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -51,10 +54,12 @@ jobs:
           mkdir -p out/docs
           cp -r site/docs/dist/. out/docs/
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: out
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
