@@ -18,6 +18,7 @@ import composeDark from '../assets/shots/phone-compose-dark.png';
 const phoneSizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 72vw';
 
 const install = docs('hosting/install/');
+const installServer = docs('hosting/server/');
 
 const boundary = '--=_eigenpost-' + VERSION;
 // The suite arrives in parts. A part is named once it is on main and documented; the rest stay unnamed.
@@ -25,12 +26,12 @@ const parts = [
   { name: 'webmail', state: 'delivered' },
   { name: 'calendar', state: 'delivered' },
   { name: 'admin app', state: 'delivered' },
-  { name: 'mail server', state: 'in transit' },
+  { name: 'mail server', state: 'delivered' },
 ];
 ---
 <Base
   title="Eigenpost: mail of your own"
-  description="Self-hosted webmail, calendar and admin app for the mail server you already run. Eigenpost, a mail suite of your own."
+  description="A mail system of your own: webmail, calendar, admin app and mail server, installed with one script, or the webmail alone on the mail server you already run."
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -258,10 +259,10 @@ const parts = [
             <dt>Content-Type:</dt>
             <dd>multipart/mixed; parts={parts.length}</dd>
           </dl>
-          <h2 id="parts">Three parts have arrived.</h2>
-          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts: the webmail, its calendar and the admin app. The mail server is next.</p>
+          <h2 id="parts">Four parts have arrived.</h2>
+          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts: the webmail, its calendar, the admin app and the mail server, on one server with one script.</p>
           <div class="actions">
-            <a class="btn btn-primary" href={install}>Install the webmail <Icon name="arrow" /></a>
+            <a class="btn btn-primary" href={installServer}>Install the whole system <Icon name="arrow" /></a>
             <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
           </div>
         </div>
