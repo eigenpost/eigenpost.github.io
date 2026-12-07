@@ -176,7 +176,7 @@ p {
   fill: var(--ink);
 }
 .mark-glyph {
-  fill: var(--paper);
+  stroke: var(--paper);
 }
 .bar nav {
   display: flex;
