@@ -67,7 +67,7 @@
 .stays > *,
 .brands-grid > *,
 .assist > *,
-.parts-grid > * {
+.roadmap-grid > * {
   min-width: 0;
 }
 
@@ -1018,23 +1018,23 @@ p {
   height: 0.875rem;
 }
 
-/* ---------- Parts: the suite, delivered one part at a time ---------- */
+/* ---------- Roadmap: what comes next, as a mail queue ---------- */
 
-.parts-grid {
+.roadmap-grid {
   display: grid;
   gap: 3rem;
 }
 @media (min-width: 60rem) {
-  .parts-grid {
+  .roadmap-grid {
     grid-template-columns: 1fr 1fr;
     gap: 5rem;
     align-items: end;
   }
 }
-.parts .actions {
+.roadmap .actions {
   margin-top: 2rem;
 }
-.part-list {
+.road-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1042,33 +1042,33 @@ p {
   font-size: 0.875rem;
   border-top: 1px solid var(--rule);
 }
-.part {
+.road {
   display: grid;
   grid-template-columns: 3.5rem 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding: 1.25rem 0;
+  padding: 1rem 0;
   border-bottom: 1px dashed var(--rule);
   color: var(--muted);
 }
-.part-in {
+.road-next {
+  padding: 1.25rem 0;
   border-bottom-style: solid;
   color: var(--ink);
 }
-.part-in .part-name {
+.road-next .road-name {
   font-family: var(--sans);
   font-size: 1.5rem;
   font-weight: 650;
   letter-spacing: -0.02em;
+  line-height: 1.15;
 }
-.part-in .part-state {
-  color: var(--ink);
-}
-.part-state {
+.road-state {
   font-size: 0.75rem;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .part:not(.part-in) .part-state::after {
+  /* The one being worked on pulses; the queue behind it waits */
+  .road-next .road-state::after {
     content: '';
     display: inline-block;
     width: 0.4em;
@@ -1079,8 +1079,6 @@ p {
     vertical-align: middle;
     animation: transit 2.4s ease-in-out infinite;
   }
-  .part:nth-child(3) .part-state::after { animation-delay: 0.4s; }
-  .part:nth-child(4) .part-state::after { animation-delay: 0.8s; }
 }
 @keyframes transit {
   0%, 100% { opacity: 0.2; }
@@ -1214,21 +1212,24 @@ p {
   .js .trace.in .fold:nth-of-type(1) { transition-delay: 600ms; }
   .js .trace.in .fold:nth-of-type(2) { transition-delay: 1000ms; }
 
-  /* The parts list ticks in after its heading */
-  .js .part-list .part {
+  /* The queue ticks in after its heading */
+  .js .road-list .road {
     opacity: 0;
     transform: translateX(-0.75rem);
     transition:
       opacity 600ms var(--ease-out),
       transform 700ms var(--ease-out);
+    transition-delay: calc(var(--n, 0) * 120ms);
   }
-  .js .part-list.in .part {
+  .js .road-list.in .road {
     opacity: 1;
     transform: none;
   }
-  .js .part-list.in .part:nth-child(2) { transition-delay: 180ms; }
-  .js .part-list.in .part:nth-child(3) { transition-delay: 300ms; }
-  .js .part-list.in .part:nth-child(4) { transition-delay: 420ms; }
+  .js .road-list .road:nth-child(2) { --n: 1; }
+  .js .road-list .road:nth-child(3) { --n: 2; }
+  .js .road-list .road:nth-child(4) { --n: 3; }
+  .js .road-list .road:nth-child(5) { --n: 4; }
+  .js .road-list .road:nth-child(6) { --n: 5; }
 
   /* The assistant writes the draft in front of you */
   .caret {

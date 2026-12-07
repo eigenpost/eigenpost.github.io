@@ -21,14 +21,15 @@ const install = docs('hosting/install/');
 const installServer = docs('hosting/server/');
 
 const boundary = '--=_eigenpost-' + VERSION;
-// The suite arrives in parts. A part is named once it is on main and documented; the rest stay unnamed.
-const parts = [
-  { name: 'webmail', state: 'delivered' },
-  { name: 'calendar', state: 'delivered' },
-  { name: 'admin app', state: 'delivered' },
-  { name: 'mail server', state: 'delivered' },
-];
----
+// What comes next, in the roadmap's order. Only work that is decided goes here; ideas still under discussion stay off.
+const roadmap = [
+  'settings, redesigned',
+  'per-device passwords',
+  'DNS records published for you',
+  'import, export and backups',
+  'webhooks and API keys',
+  'assistant chat',
+];---
 <Base
   title="Eigenpost: mail of your own"
   description="A mail system of your own: webmail, calendar, admin app and mail server, installed with one script, or the webmail alone on the mail server you already run."
@@ -252,26 +253,26 @@ const parts = [
     </section>
 
     <div class="boundary" aria-hidden="true"><div class="wrap">{boundary}</div></div>
-    <section class="section parts" aria-labelledby="parts">
-      <div class="wrap parts-grid">
+    <section class="section roadmap" aria-labelledby="roadmap">
+      <div class="wrap roadmap-grid">
         <div data-reveal>
           <dl class="fields">
-            <dt>Content-Type:</dt>
-            <dd>multipart/mixed; parts={parts.length}</dd>
+            <dt>Queue:</dt>
+            <dd>{roadmap.length} pending</dd>
           </dl>
-          <h2 id="parts">Four parts have arrived.</h2>
-          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts: the webmail, its calendar, the admin app and the mail server, on one server with one script.</p>
+          <h2 id="roadmap">Next in the queue.</h2>
+          <p class="section-lede">What comes next, in order. Re-running the install script brings each one.</p>
           <div class="actions">
             <a class="btn btn-primary" href={installServer}>Install the whole system <Icon name="arrow" /></a>
             <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
           </div>
         </div>
-        <ol class="part-list" data-reveal style="--i:1">
-          {parts.map((p, i) => (
-            <li class:list={['part', { 'part-in': p.state === 'delivered' }]}>
-              <span class="part-n">{i + 1}/{parts.length}</span>
-              <span class="part-name">{p.name}</span>
-              <span class="part-state">{p.state}</span>
+        <ol class="road-list" data-reveal style="--i:1">
+          {roadmap.map((name, i) => (
+            <li class:list={['road', { 'road-next': i === 0 }]}>
+              <span class="road-n">{i + 1}/{roadmap.length}</span>
+              <span class="road-name">{name}</span>
+              <span class="road-state">{i === 0 ? 'next' : 'queued'}</span>
             </li>
           ))}
         </ol>
