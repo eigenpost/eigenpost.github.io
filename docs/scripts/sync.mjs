@@ -2,7 +2,7 @@
 // single source of truth: this reads it through git at one ref (only tracked files, so private planning files
 // never leak), never writes to it, and rewrites links and image paths for the site's routes.
 //
-//   EIGENPOST_WEBMAIL_PATH  the webmail checkout (default ../imapio next to this repository)
+//   EIGENPOST_WEBMAIL_PATH  the webmail checkout (default ../webmail next to this repository)
 //   EIGENPOST_WEBMAIL_REF   the ref to read (default origin/main, then main)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';

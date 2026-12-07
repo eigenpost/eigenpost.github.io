@@ -16,7 +16,7 @@ export const GITHUB_URL = 'https://github.com/eigenpost/webmail';
 // that ref are published. The ref defaults to origin/main (the released branch, as the remote last showed
 // it), then main.
 const siteRepo = resolve(here, '..');
-const candidates = [process.env.EIGENPOST_WEBMAIL_PATH, resolve(siteRepo, '../imapio')];
+const candidates = [process.env.EIGENPOST_WEBMAIL_PATH, resolve(siteRepo, '../webmail')];
 export const WEBMAIL_PATH = candidates.find((p) => p && existsSync(resolve(p, '.git'))) ?? candidates[1];
 export const WEBMAIL_REF = process.env.EIGENPOST_WEBMAIL_REF ?? null;
 // Where "Edit page" opens: pull requests go into development (CONTRIBUTING.md).
