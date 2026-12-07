@@ -1,19 +1,21 @@
-/* Eigenpost landing: the page as a mail message. Black and white, like the app's own look;
-   colour appears only where the example brands are shown. */
+/* Eigenpost landing: the page as a mail message, in Eigenpost's own palette: pine ink on warm paper,
+   vermilion for the one thing to act on. The example brands keep their own colours. */
 
 :root {
-  --paper: #fafafa;
-  --paper-2: #f0f0ef;
-  --ink: #0a0a0a;
-  --muted: #5f5f5f;
-  --rule: #e2e2e0;
-  --field: #0a0a0a; /* ink bands */
-  --on-field: #fafafa;
-  --on-field-2: #a3a3a3; /* 8:1 on the band */
-  --field-rule: rgb(255 255 255 / 0.16);
-  --code-bg: #0a0a0a;
-  --code-ink: #ededed;
-  --code-muted: #9a9a9a;
+  --paper: #f7f5f0;
+  --paper-2: #ece8df;
+  --ink: #1f3d34; /* pine */
+  --muted: #56615c;
+  --rule: #e0dbd0;
+  --field: #1f3d34; /* pine bands */
+  --on-field: #f7f5f0;
+  --on-field-2: #b9c4bd;
+  --field-rule: rgb(247 245 240 / 0.18);
+  --code-bg: #1b1d1c;
+  --code-ink: #eceae5;
+  --code-muted: #9c9f9b;
+  --highlight: #e4572e; /* vermilion */
+  --on-highlight: #ffffff;
 
   --sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -28,24 +30,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --paper: #0a0a0a;
-    --paper-2: #141414;
-    --ink: #fafafa;
-    --muted: #a3a3a3;
-    --rule: #262626;
-    --field: #171717;
-    --code-bg: #171717;
+    --paper: #141514;
+    --paper-2: #1b1d1c;
+    --ink: #eceae5;
+    --muted: #9c9f9b;
+    --rule: #2a2d2b;
+    --field: #1f3d34;
+    --on-field-2: #b9c4bd;
+    --code-bg: #111211;
+    --highlight: #ff6b42;
+    --on-highlight: #141514;
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --paper: #0a0a0a;
-  --paper-2: #141414;
-  --ink: #fafafa;
-  --muted: #a3a3a3;
-  --rule: #262626;
-  --field: #171717;
-  --code-bg: #171717;
+  --paper: #141514;
+  --paper-2: #1b1d1c;
+  --ink: #eceae5;
+  --muted: #9c9f9b;
+  --rule: #2a2d2b;
+  --field: #1f3d34;
+  --on-field-2: #b9c4bd;
+  --code-bg: #111211;
+  --highlight: #ff6b42;
+  --on-highlight: #141514;
   color-scheme: dark;
 }
 
@@ -167,16 +175,6 @@ p {
   font-size: 1.0625rem;
   letter-spacing: -0.01em;
   text-decoration: none;
-}
-.brand svg {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-.mark-tile {
-  fill: var(--ink);
-}
-.mark-glyph {
-  stroke: var(--paper);
 }
 .bar nav {
   display: flex;
@@ -345,11 +343,11 @@ p {
   height: 1.125rem;
 }
 .btn-primary {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--highlight);
+  color: var(--on-highlight);
 }
 .btn-primary:hover {
-  background: color-mix(in oklab, var(--ink) 80%, var(--paper));
+  background: color-mix(in oklab, var(--highlight) 85%, var(--ink));
 }
 .btn-secondary {
   border: 1px solid var(--rule);
@@ -562,8 +560,8 @@ p {
 
 /* The sign-in screen, drawn in the app's own grammar */
 .stage {
-  --b: #171717;
-  --bf: #fafafa;
+  --b: #1f3d34;
+  --bf: #f7f5f0;
   position: relative;
   border-radius: var(--radius);
   outline: 1px solid var(--rule);
@@ -675,36 +673,54 @@ p {
 
 /* Each example brand: accent, logo and host. Pure CSS: the checked radio drives the stage. */
 .b-com {
-  --b: #171717;
-  --bf: #fafafa;
+  --b: #1f3d34;
+  --bf: #f7f5f0;
 }
 .b-org {
-  --b: #9333ea;
+  --b: #7a3b69; /* plum */
   --bf: #ffffff;
 }
 .b-net {
-  --b: #c2410c;
+  --b: #2f5d8a; /* harbour */
   --bf: #ffffff;
 }
+:root[data-theme='dark'] .b-org {
+  --b: #d27aa8;
+  --bf: #1a1418;
+}
+:root[data-theme='dark'] .b-net {
+  --b: #6fa3d8;
+  --bf: #111820;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .b-org {
+    --b: #d27aa8;
+    --bf: #1a1418;
+  }
+  :root:not([data-theme='light']) .b-net {
+    --b: #6fa3d8;
+    --bf: #111820;
+  }
+}
 :root[data-theme='dark'] .b-com {
-  --b: #ededed;
-  --bf: #171717;
+  --b: #eceae5;
+  --bf: #141514;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .b-com {
-    --b: #ededed;
-    --bf: #171717;
+    --b: #eceae5;
+    --bf: #141514;
   }
 }
-/* example.com is Eigenpost's own default: black on light, white on dark */
+/* example.com is Eigenpost's own default: pine on light, paper on dark */
 :root[data-theme='dark'] .stage {
-  --b: #ededed;
-  --bf: #171717;
+  --b: #eceae5;
+  --bf: #141514;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .stage {
-    --b: #ededed;
-    --bf: #171717;
+    --b: #eceae5;
+    --bf: #141514;
   }
 }
 .host-org,
@@ -730,12 +746,30 @@ p {
   display: inline-flex;
 }
 .brands:has(#brand-org:checked) .stage {
-  --b: #9333ea;
+  --b: #7a3b69;
   --bf: #ffffff;
 }
 .brands:has(#brand-net:checked) .stage {
-  --b: #c2410c;
+  --b: #2f5d8a;
   --bf: #ffffff;
+}
+:root[data-theme='dark'] .brands:has(#brand-org:checked) .stage {
+  --b: #d27aa8;
+  --bf: #1a1418;
+}
+:root[data-theme='dark'] .brands:has(#brand-net:checked) .stage {
+  --b: #6fa3d8;
+  --bf: #111820;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brands:has(#brand-org:checked) .stage {
+    --b: #d27aa8;
+    --bf: #1a1418;
+  }
+  :root:not([data-theme='light']) .brands:has(#brand-net:checked) .stage {
+    --b: #6fa3d8;
+    --bf: #111820;
+  }
 }
 .logo svg .lt {
   fill: var(--b);
@@ -1109,6 +1143,19 @@ p {
   display: block;
   width: 100%;
   height: auto;
+}
+/* The hero plays the walkthrough; the still stands in for it when motion is turned down. */
+.walk-still {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Comes after the theme swap with the same weight, so it wins over both looks. */
+  .screen-wide .shot-video.walk {
+    display: none;
+  }
+  .walk-still {
+    display: block;
+  }
 }
 
 /* ---------- Motion: the message arrives ---------- */

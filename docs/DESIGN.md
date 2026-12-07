@@ -7,22 +7,24 @@ description: The documentation site for Eigenpost webmail.
 
 ## Overview
 
-The app's look (webmail `frontend/DESIGN.md`) on Starlight: shadcn neutral black and white, Geist, hairline
-borders, small radii, teal only where the reader acts. Tokens live in `src/styles/theme.css`; components
-override only `SiteTitle`, `SocialIcons` and `SkipLink` (which carries the design contract comment).
+The app's look on Starlight in Eigenpost's own palette: pine ink on warm paper, vermilion in dark, Geist,
+hairline borders, small radii. The header carries the wordmark (`src/components/Wordmark.astro`, the mark as
+the dot of the i) and "Docs". Tokens live in `src/styles/theme.css`; components override only `SiteTitle`,
+`SocialIcons` and `SkipLink` (which carries the design contract comment).
 
 ## Colours
 
-Starlight's gray scale is mapped to the app's neutral tokens, light and dark. Teal is the accent:
+Starlight's gray scale is mapped to the palette, light and dark:
 
 | Role | Light | Dark |
 |---|---|---|
-| Text accent (links, current page, Overview) | `#00736a` (5.74 on white) | `#3cc4b6` (9.20 on `#0a0a0a`) |
-| Fill accent (focus ring, copy tooltip) | `#008579` | `#2bb3a6` |
-| Muted surface (current page, table head, counts) | `#f5f5f5` | `#262626` |
-| Muted text | `#5c5c5c` | `#a1a1a1` |
+| Text accent (links, current page, Overview) | pine `#1f3d34` (10.9 on `#f7f5f0`) | vermilion `#ff6b42` (6.9 on `#141514`) |
+| Fill accent (focus ring, copy tooltip) | `#1f3d34` | `#ff6b42` |
+| Page | `#f7f5f0` | `#141514` |
+| Hairlines | `#e0dbd0` | `#2a2d2b` |
+| Muted text | `#56615c` | `#9c9f9b` |
 
-Selection, the scrollbar and focus rings are themed. No other colours.
+Selection tints are vermilion; the scrollbar and focus rings are themed. No other colours.
 
 ## Typography
 

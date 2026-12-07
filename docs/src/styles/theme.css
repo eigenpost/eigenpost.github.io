@@ -1,8 +1,8 @@
 /*
- * Eigenpost's own look on Starlight: the app's shadcn neutral tokens (webmail frontend/src/index.css), Geist,
- * and the teal accent. Starlight's dark theme is :root, its light theme [data-theme='light'].
- * Contrast (WCAG 2): light teal text #00736a on white 5.74, on #f5f5f5 5.26; teal fill #008579 under white
- * 4.53. Dark teal text #3cc4b6 on #0a0a0a 9.20, on #262626 7.04; fill #2bb3a6 under #0a0a0a 7.64.
+ * Eigenpost's own look on Starlight: the app's palette (pine on warm paper, vermilion highlight, charcoal at
+ * night) and Geist. Starlight's dark theme is :root, its light theme [data-theme='light'].
+ * Contrast (WCAG 2): light link pine #1f3d34 on #f7f5f0 10.9; dark link #ff6b42 on #141514 6.9, and #141514
+ * on the #ff6b42 fill the same.
  */
 
 :root {
@@ -10,19 +10,19 @@
   --sl-font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   /* Dark, from the app's .dark tokens. */
-  --sl-color-white: #fafafa;
-  --sl-color-gray-1: #ededed;
-  --sl-color-gray-2: #d9d9d9;
-  --sl-color-gray-3: #a1a1a1;
-  --sl-color-gray-4: #737373;
-  --sl-color-gray-5: #2e2e2e;
-  --sl-color-gray-6: #171717;
-  --sl-color-gray-7: #111111;
-  --sl-color-black: #0a0a0a;
+  --sl-color-white: #f7f5f0;
+  --sl-color-gray-1: #eceae5;
+  --sl-color-gray-2: #d6d4cf;
+  --sl-color-gray-3: #9c9f9b;
+  --sl-color-gray-4: #6f726f;
+  --sl-color-gray-5: #2a2d2b;
+  --sl-color-gray-6: #1b1d1c;
+  --sl-color-gray-7: #111211;
+  --sl-color-black: #141514;
 
-  --sl-color-accent-low: #0c2b28;
-  --sl-color-accent: #2bb3a6;
-  --sl-color-accent-high: #3cc4b6;
+  --sl-color-accent-low: #3a1d14;
+  --sl-color-accent: #ff6b42;
+  --sl-color-accent-high: #ff6b42;
 
   --sl-color-text: var(--sl-color-gray-2);
   --sl-color-text-accent: var(--sl-color-accent-high);
@@ -30,17 +30,17 @@
   --sl-color-bg: var(--sl-color-black);
   --sl-color-bg-nav: var(--sl-color-black);
   --sl-color-bg-sidebar: var(--sl-color-black);
-  --sl-color-bg-inline-code: #262626;
+  --sl-color-bg-inline-code: #2a2d2b;
   --sl-color-bg-accent: var(--sl-color-accent);
   --sl-color-hairline-light: rgb(255 255 255 / 0.1);
   --sl-color-hairline: rgb(255 255 255 / 0.1);
   --sl-color-hairline-shade: rgb(255 255 255 / 0.06);
   --sl-color-backdrop-overlay: rgb(0 0 0 / 0.6);
 
-  --eigenpost-muted: #262626;
+  --eigenpost-muted: #232625;
   --eigenpost-hover: rgb(255 255 255 / 0.06);
-  --eigenpost-code-bg: #111111;
-  --eigenpost-selection: rgb(43 179 166 / 0.35);
+  --eigenpost-code-bg: #111211;
+  --eigenpost-selection: rgb(255 107 66 / 0.3);
   --eigenpost-scroll-thumb: #4a4a4a;
 
   --sl-text-body: 1rem;
@@ -57,36 +57,36 @@
 }
 
 :root[data-theme='light'] {
-  --sl-color-white: #0a0a0a;
-  --sl-color-gray-1: #171717;
-  --sl-color-gray-2: #262626;
-  --sl-color-gray-3: #5c5c5c;
-  --sl-color-gray-4: #8f8f8f;
-  --sl-color-gray-5: #e5e5e5;
-  --sl-color-gray-6: #f5f5f5;
-  --sl-color-gray-7: #fafafa;
-  --sl-color-black: #ffffff;
+  --sl-color-white: #17201c;
+  --sl-color-gray-1: #1f2b26;
+  --sl-color-gray-2: #2a332f;
+  --sl-color-gray-3: #56615c;
+  --sl-color-gray-4: #8a918c;
+  --sl-color-gray-5: #e0dbd0;
+  --sl-color-gray-6: #ece8df;
+  --sl-color-gray-7: #f2efe8;
+  --sl-color-black: #f7f5f0;
 
-  --sl-color-accent-low: #e3f2f0;
-  --sl-color-accent: #008579;
-  --sl-color-accent-high: #00736a;
+  --sl-color-accent-low: #dde6e1;
+  --sl-color-accent: #1f3d34;
+  --sl-color-accent-high: #1f3d34;
 
   --sl-color-text-accent: var(--sl-color-accent-high);
-  --sl-color-text-invert: #ffffff;
+  --sl-color-text-invert: #f7f5f0;
   --sl-color-bg-nav: var(--sl-color-black);
   --sl-color-bg-sidebar: var(--sl-color-black);
-  --sl-color-bg-inline-code: #f2f2f2;
+  --sl-color-bg-inline-code: #ece8df;
   --sl-color-bg-accent: var(--sl-color-accent);
-  --sl-color-hairline-light: #e5e5e5;
-  --sl-color-hairline: #e5e5e5;
-  --sl-color-hairline-shade: #ededed;
+  --sl-color-hairline-light: #e0dbd0;
+  --sl-color-hairline: #e0dbd0;
+  --sl-color-hairline-shade: #e8e3d9;
   --sl-color-backdrop-overlay: rgb(0 0 0 / 0.1);
 
-  --eigenpost-muted: #f5f5f5;
-  --eigenpost-hover: #f5f5f5;
-  --eigenpost-code-bg: #fafafa;
-  --eigenpost-selection: rgb(0 133 121 / 0.18);
-  --eigenpost-scroll-thumb: #d1d1d1;
+  --eigenpost-muted: #ece8df;
+  --eigenpost-hover: #ece8df;
+  --eigenpost-code-bg: #f2efe8;
+  --eigenpost-selection: rgb(228 87 46 / 0.2);
+  --eigenpost-scroll-thumb: #cfc8ba;
 
   --sl-shadow-md: 0 4px 12px rgb(0 0 0 / 0.08);
   --sl-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12);
