@@ -20,12 +20,17 @@ const phoneSizes = '(min-width: 64rem) 18rem, (min-width: 40rem) 30vw, 72vw';
 const install = docs('hosting/install/');
 
 const boundary = '--=_eigenpost-' + VERSION;
-// The suite arrives in parts; only the first is out. The rest stay unnamed until they ship.
-const pending = [9, 12, 7];
+// The suite arrives in parts. A part is named once it is on main and documented; the rest stay unnamed.
+const parts = [
+  { name: 'webmail', state: 'delivered' },
+  { name: 'calendar', state: 'delivered' },
+  { name: 'admin app', state: 'delivered' },
+  { name: 'mail server', state: 'in transit' },
+];
 ---
 <Base
   title="Eigenpost: mail of your own"
-  description="Self-hosted webmail for the mail server you already run. The first part of Eigenpost, a mail suite of your own."
+  description="Self-hosted webmail, calendar and admin app for the mail server you already run. Eigenpost, a mail suite of your own."
 >
   <a class="skip" href="#main">Skip to content</a>
 
@@ -59,7 +64,7 @@ const pending = [9, 12, 7];
           <div>
             <h1 id="subject">Mail of your own.</h1>
             <p class="lede">
-              It starts with the webmail, on the mail server you already run.
+              It starts with the webmail and its calendar, on the mail server you already run.
             </p>
             <div class="actions">
               <a class="btn btn-primary" href={install}>Install guide <Icon name="arrow" /></a>
@@ -251,26 +256,21 @@ const pending = [9, 12, 7];
         <div data-reveal>
           <dl class="fields">
             <dt>Content-Type:</dt>
-            <dd>multipart/mixed; parts={pending.length + 1}</dd>
+            <dd>multipart/mixed; parts={parts.length}</dd>
           </dl>
-          <h2 id="parts">The first part has arrived.</h2>
-          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts. This one is the webmail.</p>
+          <h2 id="parts">Three parts have arrived.</h2>
+          <p class="section-lede">Eigenpost is a whole mail system of your own, delivered in parts: the webmail, its calendar and the admin app. The mail server is next.</p>
           <div class="actions">
             <a class="btn btn-primary" href={install}>Install the webmail <Icon name="arrow" /></a>
             <a class="btn btn-secondary" href={GITHUB_URL}><Icon name="github" />Source on GitHub</a>
           </div>
         </div>
         <ol class="part-list" data-reveal style="--i:1">
-          <li class="part part-in">
-            <span class="part-n">1/{pending.length + 1}</span>
-            <span class="part-name">webmail</span>
-            <span class="part-state">delivered</span>
-          </li>
-          {pending.map((w, i) => (
-            <li class="part">
-              <span class="part-n">{i + 2}/{pending.length + 1}</span>
-              <span class="part-name"><span class="redact" style={`width:${w}ch`} role="img" aria-label="Not announced yet"></span></span>
-              <span class="part-state">in transit</span>
+          {parts.map((p, i) => (
+            <li class:list={['part', { 'part-in': p.state === 'delivered' }]}>
+              <span class="part-n">{i + 1}/{parts.length}</span>
+              <span class="part-name">{p.name}</span>
+              <span class="part-state">{p.state}</span>
             </li>
           ))}
         </ol>

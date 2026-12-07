@@ -1064,13 +1064,6 @@ p {
 .part-in .part-state {
   color: var(--ink);
 }
-.redact {
-  display: block;
-  max-width: 100%;
-  height: 1.1em;
-  border-radius: 3px;
-  background: repeating-linear-gradient(-45deg, var(--rule) 0 6px, transparent 6px 10px);
-}
 .part-state {
   font-size: 0.75rem;
 }
