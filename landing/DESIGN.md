@@ -1,5 +1,5 @@
 ---
-name: Imapio landing
+name: Eigenpost landing
 description: The page as a mail message; headers state the facts, the subject is the promise, the body is the real app.
 colors:
   paper: "#fafafa"
@@ -69,7 +69,7 @@ components:
     textColor: "{colors.on-field}"
 ---
 
-# Design System: Imapio landing
+# Design System: Eigenpost landing
 
 Recorded from the built page (`src/styles/site.css`, `src/pages/index.astro`) on 2026-11-29; recoloured
 to black and white on 2026-11-30. Documented
@@ -80,7 +80,7 @@ inline by the building session, not by a separate documenter.
 The page is one mail message. Facts are set as header fields (`From:`, `Received:`, `X-May:`,
 `Content-Type:`, `X-Planned:`), the promise is the `Subject:` set very large, and the real app is the
 body. It shares the webmail's ground (black and white, Geist, hairlines, 12px radii, no drop shadows).
-Imapio is white-label: its own look is black and white, and colour belongs to each client's brand, so the
+Eigenpost is white-label: its own look is black and white, and colour belongs to each client's brand, so the
 page shows colour only in the example-brands section. Light and dark follow the system, with a toggle that stores the choice.
 
 ## Colors
@@ -94,13 +94,13 @@ page shows colour only in the example-brands section. Light and dark follow the 
 
 ### Example brands
 - `brand-org` `#9333ea` (Plum) and `brand-net` `#c2410c` (Ember) drive the sign-in stage; example.com is
-  Imapio's own black and white. The looks video under the picker cycles Imapio's own dark look and four
+  Eigenpost's own black and white. The looks video under the picker cycles Eigenpost's own dark look and four
   example brands.
 
 ### Named Rules
-- **Colour is the client's.** Nothing of Imapio's own is coloured. Colour appears only inside the
+- **Colour is the client's.** Nothing of Eigenpost's own is coloured. Colour appears only inside the
   example-brands section, and it is always labelled as an example.
-- **Screenshots are the default look.** Every screenshot outside the brands section shows Imapio's own
+- **Screenshots are the default look.** Every screenshot outside the brands section shows Eigenpost's own
   black and white, light or dark to match the page theme.
 
 ## Typography
@@ -117,7 +117,7 @@ names, hostnames and code. Hierarchy: display subject (up to 6rem, -0.04em) → 
 ## Layout
 
 Left-aligned in a 76rem column with a fluid gutter. Sections are separated by MIME boundary rules
-(`--=_imapio-<version>` followed by a hairline), with the section padding above the boundary and a smaller
+(`--=_eigenpost-<version>` followed by a hairline), with the section padding above the boundary and a smaller
 gap below. Two-column splits from 60rem; everything stacks on phones, grid children carry `min-width: 0`.
 Phones see the phone screenshot in the hero; wider screens the desktop one, swapped by theme.
 
@@ -147,4 +147,4 @@ for the example-domain radios. Phone screenshots round to 20px.
 - Do state only what the webmail does today; label anything later as planned.
 - Do use example.com/org/net for every hostname and address.
 - Don't add counts, section numbers or labels above headings.
-- Don't colour anything of Imapio's own; colour only in the example-brands section.
+- Don't colour anything of Eigenpost's own; colour only in the example-brands section.

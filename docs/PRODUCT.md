@@ -2,8 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The documentation site for Imapio webmail. Facts come from the owner's brief (2026-11-29), the owner's
-answers in this session, and the webmail repository (`imapio/webmail`).
+The documentation site for Eigenpost webmail. Facts come from the owner's brief (2026-11-29), the owner's
+answers in this session, and the webmail repository (`eigenpost/webmail`).
 
 ## Platform
 
@@ -17,14 +17,14 @@ light/dark without a client framework.
 
 ## Users
 
-- **Use it**: people reading their mail in Imapio webmail, looking up how one thing works.
-- **Host it**: operators installing and running Imapio for themselves or a small organisation, often with a
+- **Use it**: people reading their mail in Eigenpost webmail, looking up how one thing works.
+- **Host it**: operators installing and running Eigenpost for themselves or a small organisation, often with a
   terminal open beside the page.
 - **Build on it**: developers using the REST API or MCP, contributors, and translators.
 
 ## Product Purpose
 
-Imapio is a self-hosted mail suite; its first product is a webmail for the mail accounts people already
+Eigenpost is a self-hosted mail suite; its first product is a webmail for the mail accounts people already
 have, on any IMAP server. The docs answer one question at a time for each audience. Success: a reader finds
 the page from the home page or search in seconds, and can read and copy from it on a laptop or a phone.
 
@@ -36,7 +36,7 @@ the page from the home page or search in seconds, and can read and copy from it 
   suggestions.
 - Hosted on GitHub Pages with the landing page (owner, 2026-11-29): the landing page at the site root, the
   docs under `/docs/`. Domain not chosen yet; the site URL and base live in one config constant.
-- Source: https://github.com/imapio/webmail.
+- Source: https://github.com/eigenpost/webmail.
 
 ## Capabilities and Constraints
 

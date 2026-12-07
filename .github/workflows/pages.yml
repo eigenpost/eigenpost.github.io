@@ -26,7 +26,7 @@ jobs:
           path: site
       - uses: actions/checkout@v4
         with:
-          repository: imapio/webmail
+          repository: eigenpost/webmail
           ref: main
           path: webmail
       - uses: pnpm/action-setup@v4
@@ -41,8 +41,8 @@ jobs:
       - name: Docs
         working-directory: site/docs
         env:
-          IMAPIO_WEBMAIL_PATH: ${{ github.workspace }}/webmail
-          IMAPIO_WEBMAIL_REF: HEAD
+          EIGENPOST_WEBMAIL_PATH: ${{ github.workspace }}/webmail
+          EIGENPOST_WEBMAIL_REF: HEAD
         run: pnpm install --frozen-lockfile && pnpm build
       - name: One site
         run: |

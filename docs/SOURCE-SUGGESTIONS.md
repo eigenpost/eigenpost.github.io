@@ -7,13 +7,13 @@ The site renders the source as it is; none of these block it.
    `live-and-notifications.md` and so on, mostly in `docs/api/` (the `api/README.md` Files table is all file
    names). The site swaps them for the page title, but they read badly on GitHub too. Use the page's name:
    `[Errors](errors.md)`.
-2. **Long or project-named titles.** `Imapio webmail architecture notes`, `Translating Imapio webmail`,
-   `Contributing to Imapio webmail`, `Server configuration that shapes the API`, `Pages, branding and the
+2. **Long or project-named titles.** `Eigenpost webmail architecture notes`, `Translating Eigenpost webmail`,
+   `Contributing to Eigenpost webmail`, `Server configuration that shapes the API`, `Pages, branding and the
    installable app`. The site shortens the first three in the sidebar by hand. Shorter H1s (`Architecture`,
    `Translating`, `Contributing`) would need no special case.
 3. **Index entries without a summary.** `hosting/README.md` lists `Backup and restore` and `Upgrading, and
    going back` with no `: summary`, so the docs home falls back to each page's first sentence ("Each release
-   publishes ghcr.io/imapio/webmail:<version> and moves latest."). Give every index entry the
+   publishes ghcr.io/eigenpost/webmail:<version> and moves latest."). Give every index entry the
    `[Title](file.md): what it covers.` form the others use.
 4. **Openings that are not summaries.** `CONTRIBUTING.md` opens with "Thanks for wanting to help." and
    `SECURITY.md` with a heading, so neither has a first sentence that says what the page is. One plain
