@@ -4,6 +4,6 @@
 export const SITE_URL = process.env.EIGENPOST_SITE_URL ?? 'https://eigenpost.github.io';
 export const DOCS_BASE = (process.env.EIGENPOST_DOCS_BASE ?? '/docs').replace(/\/$/, '');
 export const GITHUB_URL = 'https://github.com/eigenpost/webmail';
-export const VERSION = '0.12.0';
+export const VERSION = '0.12.1';
 
 export const docs = (path = '') => `${DOCS_BASE}/${path}`;
