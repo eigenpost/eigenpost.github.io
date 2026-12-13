@@ -20,7 +20,7 @@ home page (`src/content/docs/index.mdx`) lives here.
 
 | Variable | Default |
 |---|---|
-| `EIGENPOST_WEBMAIL_PATH` | `../imapio` next to this repository |
+| `EIGENPOST_WEBMAIL_PATH` | `../webmail` next to this repository |
 | `EIGENPOST_WEBMAIL_REF` | `origin/main`, then `main` |
 
 ## Addresses
