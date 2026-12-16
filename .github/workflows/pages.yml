@@ -1,6 +1,6 @@
 # Builds the landing page and the docs and publishes them on GitHub Pages: the landing page at the root, the docs
 # under /docs/. The docs come from the webmail repository's main branch (the released code), so they change when
-# a release does: the webmail's release steps run this workflow by hand, and a push here rebuilds it too.
+# a release does: the webmail's release workflow runs this one when it's done, and a push here rebuilds it too.
 # A pull request runs the build alone: main's protection requires it, and only main publishes.
 name: pages
 
@@ -36,12 +36,18 @@ jobs:
           repository: eigenpost/webmail
           ref: main
           path: webmail
+          # The tags too: the landing page names the release main is at.
+          fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
           package_json_file: site/landing/package.json
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: The release the docs come from
+        run: |
+          tag=$(git -C webmail describe --tags --abbrev=0 --match 'v[0-9]*')
+          echo "EIGENPOST_VERSION=${tag#v}" >> "$GITHUB_ENV"
       - name: Landing page
         working-directory: site/landing
         run: pnpm install --frozen-lockfile && pnpm build
