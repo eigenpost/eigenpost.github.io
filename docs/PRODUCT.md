@@ -2,8 +2,8 @@
 
 <!-- impeccable:product-schema 1 -->
 
-The documentation site for Eigenpost webmail. Facts come from the owner's brief (2026-11-29), the owner's
-answers in this session, and the webmail repository (`eigenpost/webmail`).
+The documentation site for Eigenpost. Facts come from the owner's brief (2026-11-29), the owner's
+answers in this session, and the webmail repository (`eigenpost/eigenpost`).
 
 ## Platform
 
@@ -24,8 +24,8 @@ light/dark without a client framework.
 
 ## Product Purpose
 
-Eigenpost is a self-hosted mail suite; its first product is a webmail for the mail accounts people already
-have, on any IMAP server. The docs answer one question at a time for each audience. Success: a reader finds
+Eigenpost is a self-hosted mail suite; the webmail, the admin app and a mail server, or the webmail alone on
+any IMAP server. The docs answer one question at a time for each audience. Success: a reader finds
 the page from the home page or search in seconds, and can read and copy from it on a laptop or a phone.
 
 ## Operating Context
@@ -36,11 +36,11 @@ the page from the home page or search in seconds, and can read and copy from it 
   suggestions.
 - Hosted on GitHub Pages with the landing page (owner, 2026-11-29): the landing page at the site root, the
   docs under `/docs/`. Domain not chosen yet; the site URL and base live in one config constant.
-- Source: https://github.com/eigenpost/webmail.
+- Source: https://github.com/eigenpost/eigenpost.
 
 ## Capabilities and Constraints
 
-- Current release 0.5.0. Released features only (main branch); coming features are labelled in the source.
+- Released features only (main branch); coming features are labelled in the source.
 - Content is English. The product itself ships in 13 languages including Arabic right to left.
 
 ## Brand Commitments

@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const SITE_URL = process.env.EIGENPOST_SITE_URL ?? 'https://eigenpost.github.io';
 export const DOCS_BASE = process.env.EIGENPOST_DOCS_BASE ?? '/docs';
 export const LANDING_URL = `${SITE_URL}/`;
-export const GITHUB_URL = 'https://github.com/eigenpost/webmail';
+export const GITHUB_URL = 'https://github.com/eigenpost/eigenpost';
 
 // The webmail repository the Markdown comes from, and the git ref it is read at. Only files git tracks at
 // that ref are published. The ref defaults to origin/main (the released branch, as the remote last showed
@@ -19,5 +19,5 @@ const siteRepo = resolve(here, '..');
 const candidates = [process.env.EIGENPOST_WEBMAIL_PATH, resolve(siteRepo, '../webmail')];
 export const WEBMAIL_PATH = candidates.find((p) => p && existsSync(resolve(p, '.git'))) ?? candidates[1];
 export const WEBMAIL_REF = process.env.EIGENPOST_WEBMAIL_REF ?? null;
-// Where "Edit page" opens: pull requests go into development (CONTRIBUTING.md).
-export const EDIT_BRANCH = 'development';
+// Where "Edit page" opens.
+export const EDIT_BRANCH = 'main';
