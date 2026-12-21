@@ -29,8 +29,8 @@ site. `pnpm dev`, `pnpm build` (to `dist/`). Addresses live in `site.config.mjs`
 
 ## Product Purpose
 
-Eigenpost is a self-hosted mail suite; this release is its webmail: a webmail for the mail accounts people
-already have, on any IMAP server. Success for the landing page: a visitor understands that in seconds, sees
+Eigenpost is a self-hosted mail suite; the webmail and calendar, the admin app and a mail server, or the
+webmail alone for the mail accounts people already have, on any IMAP server. Success for the landing page: a visitor understands that in seconds, sees
 the real app, and either reads the docs or goes to the source.
 
 ## Positioning
@@ -46,7 +46,7 @@ the real app, and either reads the docs or goes to the source.
 
 Self-hosters evaluate by reading the feature list, looking at screenshots, and judging the install step.
 The published image is `ghcr.io/eigenpost/webmail` for x86 and ARM, run with Docker or Podman. Docs live on a
-separate docs site (base URL not decided yet). Source: https://github.com/eigenpost/webmail.
+separate docs site (base URL not decided yet). Source: https://github.com/eigenpost/eigenpost.
 
 ## Capabilities and Constraints
 
@@ -54,9 +54,10 @@ separate docs site (base URL not decided yet). Source: https://github.com/eigenp
   filters and auto-reply; list filters beside search; undo for every move; drag and drop; keyboard
   shortcuts; installable app with offline reading and push notifications; works on phones; 13 languages,
   including Arabic right to left; several accounts in a click.
-- New in 0.5.0: AI assistants over MCP (search, read, draft; never send or delete).
-- Coming next (must be labelled as not yet shipped): sign in with Google and Microsoft accounts;
-  one-command setup; an operator dashboard.
+- AI assistants over MCP (search, read, draft; never send or delete); sign-in with Google and Microsoft
+  accounts; a calendar; the admin app; the one-script install, with or without a mail server.
+- Coming next (must be labelled as not yet shipped): upgrades from the admin app; webhooks and API keys;
+  assistant chat.
 - Undecided: the site's domain, the docs base URL.
 
 ## Brand Commitments

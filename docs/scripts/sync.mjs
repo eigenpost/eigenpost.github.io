@@ -233,13 +233,13 @@ const nav = [
   {
     id: 'use',
     label: 'Use it',
-    summary: 'Reading, writing and organising mail in Eigenpost webmail.',
+    summary: 'Reading, writing and organising mail in Eigenpost.',
     items: section('docs/guide/README.md', 'docs/guide/').map((p, i) => item(p, i === 0 ? 'Overview' : undefined)),
   },
   {
     id: 'host',
     label: 'Host it',
-    summary: 'Installing and running Eigenpost webmail for your mailboxes.',
+    summary: 'Installing and running Eigenpost, with a mail server of its own or for the mailboxes you have.',
     items: section('docs/hosting/README.md', 'docs/hosting/').map((p, i) => item(p, i === 0 ? 'Overview' : undefined)),
   },
   {

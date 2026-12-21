@@ -33,7 +33,7 @@ jobs:
         run: "! git grep -I -n -i -e 'imap[i]o'"
       - uses: actions/checkout@v7
         with:
-          repository: eigenpost/webmail
+          repository: eigenpost/eigenpost
           ref: main
           path: webmail
           # The tags too: the landing page names the release main is at.

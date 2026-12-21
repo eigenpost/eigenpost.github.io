@@ -29,9 +29,9 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Eigenpost Docs',
-      description: 'Documentation for Eigenpost webmail: using it, hosting it, and building on it.',
+      description: 'Documentation for Eigenpost: using it, hosting it, and building on it.',
       favicon: '/favicon.svg',
-      social: [{ icon: 'github', label: 'Eigenpost webmail on GitHub', href: GITHUB_URL }],
+      social: [{ icon: 'github', label: 'Eigenpost on GitHub', href: GITHUB_URL }],
       sidebar,
       customCss: [
         '@fontsource-variable/geist',
